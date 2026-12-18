@@ -1,0 +1,166 @@
+// 今日の営業状況（日本時間）。祝日と臨時休業は下のリストに足す
+const HOLIDAYS = ["2027-01-01", "2027-01-11", "2027-02-11", "2027-02-23", "2027-03-22", "2027-04-29", "2027-05-03", "2027-05-04", "2027-05-05", "2027-07-19", "2027-08-11", "2027-09-20", "2027-09-23", "2027-10-11", "2027-11-03", "2027-11-23"];
+const CLOSED_DAYS = []; // 臨時休業の日付（例："2026-12-31"）
+
+const OPEN_WEEKDAYS = [0, 1, 5, 6]; // 日・月・金・土
+const WEEK = "日月火水木金土";
+
+function japanNow() {
+  return new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+}
+function key(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function isOpenDay(d) {
+  return OPEN_WEEKDAYS.includes(d.getDay()) && !CLOSED_DAYS.includes(key(d));
+}
+function closingHour(d) {
+  return d.getDay() === 0 || d.getDay() === 6 || HOLIDAYS.includes(key(d)) ? 18 : 17;
+}
+function statusText(now) {
+  if (isOpenDay(now)) {
+    const h = now.getHours();
+    if (h < 12) return `今日は12:00から${closingHour(now)}:00まで`;
+    if (h < closingHour(now)) return `ただいま営業中（${closingHour(now)}:00まで）`;
+  }
+  const next = new Date(now);
+  do { next.setDate(next.getDate() + 1); } while (!isOpenDay(next));
+  const head = isOpenDay(now) ? "本日の営業は終了しました" : "今日はお休みです";
+  return `${head}　次は${WEEK[next.getDay()]}曜 12:00から`;
+}
+// 配色：かき氷の時期（4〜9月）はC、それ以外はB。かき氷の期間が変わったら下の月を直す
+// （URLの末尾に ?color=c や ?color=b を付けると、時期に関係なく確認できる）
+const KAKIGORI_MONTHS = [4, 5, 6, 7, 8, 9];
+const color = new URLSearchParams(location.search).get("color");
+document.documentElement.dataset.theme = ["b", "c"].includes(color)
+  ? color
+  : KAKIGORI_MONTHS.includes(japanNow().getMonth() + 1) ? "c" : "b";
+
+const status = document.getElementById("status");
+status.textContent = statusText(japanNow());
+status.hidden = false;
+
+// 動画があれば仮の画像と入れ替える
+const hero = document.querySelector(".hero");
+const video = document.querySelector(".hero__video");
+video.addEventListener("loadeddata", () => {
+  hero.classList.add("has-video");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(() => {});
+});
+// 公開先（Cloudflare）は動画の部分読み込みに対応せず、iPhoneで再生できないため、丸ごと読み込んでから再生する
+fetch(matchMedia("(orientation: portrait)").matches ? video.dataset.sp : video.dataset.pc)
+  .then((res) => (res.ok ? res.blob() : Promise.reject()))
+  .then((blob) => { video.muted = true; video.src = URL.createObjectURL(blob); video.load(); })
+  .catch(() => {}); // 読み込めない時は1コマ目の静止画のまま
+
+// Aboutの左右の生クリーム柄
+const about = document.querySelector(".about");
+const DRIFT = 280; // 大きくするとよく動く（単位はpx）
+document.querySelectorAll(".drift > div").forEach((col) => {
+  col.innerHTML = '<svg viewBox="0 0 104 102"><use href="#cream"/></svg>'.repeat(18);
+});
+function drift() {
+  const r = about.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+  about.style.setProperty("--drift", `${Math.round((1 - (1 - p) ** 2) * DRIFT)}px`); // だんだんゆっくりに
+}
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  addEventListener("scroll", drift, { passive: true });
+  addEventListener("resize", drift);
+  drift();
+}
+
+// お店の写真は途切れないように必要な分だけ並べ足し、全部読み込んでから流し始める
+const photos = document.querySelector(".photos__track");
+const set = [...photos.children];
+const half = Math.ceil(Math.max(innerWidth, screen.width) / photos.offsetWidth);
+for (let i = 1; i < half * 2; i++) {
+  set.forEach((figure) => {
+    const copy = figure.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    photos.append(copy);
+  });
+}
+photos.style.animationDuration = `${half * 29}s`;
+Promise.all([...photos.querySelectorAll("img")].map((img) => img.decode().catch(() => {})))
+  .then(() => photos.classList.add("is-moving"));
+
+// スマホのメニューと季節限定：カードを重ねる。下になったカードは少しずつ小さくなる
+const phone = matchMedia("(max-width:767px)");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const stacks = [...document.querySelectorAll(".stack")].map((list) => {
+  const items = [...list.children];
+  items.forEach((li, i) => li.style.setProperty("--i", i));
+  return { list, items, h: 0, head: list.parentElement.querySelector(".stack-head") };
+});
+function stack() {
+  // 見出しがヘッダーの段にある間は、ヘッダーの帯を消す
+  const inHeader = stacks.some(({ head }) => {
+    const r = head.getBoundingClientRect();
+    return r.top < 72 && r.bottom >= 71;
+  });
+  document.querySelector(".header").classList.toggle("is-clear", phone.matches && inHeader);
+  if (still.matches) return;
+  stacks.forEach(({ list, items, h }) => {
+    if (!list.classList.contains("is-stack")) return;
+    const tops = items.map((li, i) => li.getBoundingClientRect().top + i * 10);
+    items.forEach((li, i) => {
+      const depth = tops.slice(i + 1).reduce((sum, top) => sum + Math.max(0, Math.min(1, (h - (top - tops[i])) / (h - 10))), 0);
+      li.firstElementChild.style.transform = `scale(${1 - depth * 0.04})`;
+    });
+  });
+}
+function fit() {
+  stacks.forEach((s) => {
+    const { list, items, head } = s;
+    list.classList.remove("is-stack");
+    ["--img-h", "--card-h"].forEach((name) => list.style.removeProperty(name));
+    items.forEach((li) => { li.firstElementChild.style.transform = ""; });
+    if (!phone.matches) return;
+    const top = head ? head.offsetHeight : 72; // カードが止まる位置（見出しやヘッダーの下）
+    // 絵を一旦0にして文章の高さを測り、画面の残りをできるだけ絵に使う
+    list.classList.add("is-stack");
+    list.style.setProperty("--img-h", "0px");
+    const text = Math.max(...items.map((li) => li.firstElementChild.offsetHeight));
+    const picture = items[0].querySelector(".card__img, img");
+    const full = picture.clientWidth * (list.classList.contains("plates") ? 1 : 0.75); // 季節限定の絵は正方形、メニューは横長
+    const imgH = Math.floor(Math.min(full, innerHeight - top - 34 - text));
+    if (imgH < 110) { // 画面に収まらない時は重ねない（下が読めなくなるため）
+      list.classList.remove("is-stack");
+      list.style.removeProperty("--img-h");
+      return;
+    }
+    s.h = text + imgH;
+    list.style.setProperty("--img-h", `${imgH}px`);
+    list.style.setProperty("--stick", `${top}px`);
+    list.style.setProperty("--card-h", `${s.h}px`);
+  });
+  stack();
+}
+let width = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth !== width) { width = innerWidth; fit(); } // アドレスバーの出入りでは組み直さない
+});
+addEventListener("scroll", stack, { passive: true });
+document.fonts.ready.then(fit);
+fit();
+
+// ヘッダーとメニュー
+const header = document.querySelector(".header");
+const nav = document.getElementById("nav");
+const btn = document.querySelector(".menu-btn");
+const onScroll = () => header.classList.toggle("is-scrolled", scrollY > innerHeight * 0.6);
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+function setMenu(open) {
+  nav.classList.toggle("is-open", open);
+  header.classList.toggle("is-open", open);
+  nav.inert = !open;
+  btn.setAttribute("aria-expanded", open);
+  btn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+  document.body.style.overflow = open ? "hidden" : "";
+}
+btn.addEventListener("click", () => setMenu(btn.getAttribute("aria-expanded") !== "true"));
+nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });

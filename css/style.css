@@ -1,0 +1,220 @@
+/* 配色：B はちみつと生成り（秋冬）/ C くすみブルー（かき氷の時期）。切り替えは js/main.js */
+:root, [data-theme="b"] { --base:#fffaf2; --ink:#4a3b32; --line:#c3ab6f; --about-bg:#f7eedb; --about-ink:#4a3b32; --deep:#a78d4f; --on-deep:#fffaf2; --info-bg:#f7eedb; --info-ink:#4a3b32; --season-bg:#efe2c2; --soft:#f4ecdc; --bar:rgba(255,250,242,.45); --bar-ink:#4a3b32; --logo-filter:brightness(0) opacity(.78); }
+[data-theme="c"] { --base:#fcf9f3; --ink:#3d4b5c; --line:#a9bac7; --about-bg:#e4edf1; --about-ink:#3d4b5c; --deep:#7b91a5; --on-deep:#fcf9f3; --info-bg:#e4edf1; --info-ink:#3d4b5c; --season-bg:#f6ecd0; --soft:#e9f0f3; --bar:rgba(252,249,243,.45); --bar-ink:#3d4b5c; --logo-filter:brightness(0) opacity(.72); }
+
+*, *::before, *::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--base); color:var(--ink); font:500 15px/2 "Zen Kaku Gothic Antique", sans-serif; letter-spacing:.04em; }
+img, svg { display:block; max-width:100%; }
+img { height:auto; }
+ul { list-style:none; margin:0; padding:0; }
+h1, h2, h3, p, dl, dd { margin:0; }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--line); outline-offset:3px; }
+.sp { display:none; }
+
+/* header / nav */
+.header { position:fixed; inset:0 0 auto; z-index:30; display:flex; justify-content:space-between; align-items:center; padding:14px 18px; pointer-events:none; transition:background .3s; }
+.header > * { pointer-events:auto; }
+.header__logo { width:92px; opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s; }
+.header.is-scrolled .header__logo { opacity:1; visibility:visible; }
+.header.is-scrolled { background:var(--bar); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.header.is-scrolled .header__logo { filter:var(--logo-filter); }
+.header.is-scrolled .menu-btn span { background:var(--bar-ink); }
+.header.is-open { background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; }
+.header.is-open .header__logo { visibility:hidden; }
+.header.is-open .menu-btn span { background:var(--on-deep); }
+.menu-btn { width:44px; height:44px; padding:10px 7px; border:0; background:none; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; }
+.menu-btn span { display:block; height:2px; background:#fff; transition:transform .25s, opacity .2s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform:translateY(11px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform:translateY(-11px) rotate(-45deg); }
+.nav { position:fixed; inset:0; z-index:20; background:var(--deep); color:var(--on-deep); display:grid; place-items:center; opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s; }
+.nav.is-open { opacity:1; visibility:visible; }
+.nav a { display:block; padding:12px 24px; text-align:center; text-decoration:none; font:500 23px/1.4 "Plus Jakarta Sans", sans-serif; }
+
+/* hero */
+.hero { position:relative; clip-path:inset(0); height:100vh; height:100svh; min-height:520px; overflow:hidden; background:#6f6258; color:#fff; display:grid; place-items:center; text-align:center; }
+.hero__media, .hero__video, .hero__dots { position:absolute; inset:0; width:100%; height:100%; }
+.hero__video { object-fit:cover; }
+/* 背景は画面に固定し、ロゴや下の内容だけがスクロールする（はみ出しは .hero の clip-path で切る） */
+.hero__media { position:fixed; inset:0 auto auto 0; height:100vh; height:100lvh; }
+.hero__video { opacity:0; }
+.hero.has-video .hero__video { opacity:1; }
+.hero__video { filter:brightness(.86); }
+/* 動画の読み込み中は1コマ目を出しておく */
+.hero__media { background:url(../video/top.jpg) center / cover; }
+@media (orientation: portrait) { .hero__media { background-image:url(../video/top_sp.jpg); } }
+/* 細かい黒ドット。--dot-size を大きくすると粗く、--dot を濃くすると見えにくくなる */
+.hero__dots { --dot-size:4px; --dot:rgba(0,0,0,.48); background-image:radial-gradient(circle, var(--dot) 1px, transparent 1.4px); background-size:var(--dot-size) var(--dot-size); }
+.hero__dots::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse 75% 26% at 50% 53%, rgba(0,0,0,.34), transparent 100%), rgba(0,0,0,.06); }
+.hero__body { position:relative; z-index:1; padding:0 24px; }
+.hero__logo { width:min(72vw, 420px); margin:0 auto; }
+.hero__catch { margin-top:26px; font:400 clamp(17px, 2.4vw, 26px)/1.9 "Noto Serif JP", serif; letter-spacing:.2em; text-shadow:0 0 2px rgba(0,0,0,.5), 0 1px 12px rgba(0,0,0,.6); }
+.hero__logo img { filter:drop-shadow(0 1px 8px rgba(0,0,0,.35)); }
+.hero__status { position:absolute; z-index:1; left:50%; bottom:124px; transform:translateX(-50%); width:max-content; max-width:92vw; padding:6px 18px; border-radius:999px; background:rgba(255,255,255,.94); color:var(--ink); font-size:13px; }
+
+.title { display:table; margin:0 auto 40px; padding:0 2px 6px; border-bottom:1px solid currentColor; font:500 24px/1.3 "Plus Jakarta Sans", sans-serif; letter-spacing:.08em; }
+section:not(.hero) { padding:88px 24px; }
+
+/* about */
+.about { position:relative; overflow-x:clip; background:var(--about-bg); color:var(--about-ink); text-align:center; }
+.about > :not(.drift, .walkers) { position:relative; }
+/* 生クリームの柄。スクロールに合わせて列ごとに上下へずれる（量は js/main.js の DRIFT）
+   スマホ：左右1列ずつ（左は上へ、右は下へ）。PC：左右2列ずつで、隣の列は逆向き */
+.drift { position:absolute; top:0; bottom:0; width:76px; overflow:hidden; color:var(--line); opacity:.7; pointer-events:none; }
+.drift--ol { left:-28px; }
+.drift--or { right:-28px; }
+.drift--il, .drift--ir { display:none; }
+.drift > div { display:flex; flex-direction:column; align-items:flex-start; margin-top:-340px; transform:translateY(calc(var(--drift, 0px) * -1)); will-change:transform; }
+.drift--or > div { align-items:flex-end; transform:translateY(var(--drift, 0px)); }
+.drift svg { width:64px; height:auto; aspect-ratio:104 / 102; flex:none; margin-bottom:116px; }
+.drift svg:nth-child(even) { transform:translateX(12px); }
+.drift--or svg { transform:scaleX(-1); }
+.drift--or svg:nth-child(even) { transform:translateX(-12px) scaleX(-1); }
+@media (min-width:768px) {
+  .drift { --size:clamp(72px, 7.3vw, 112px); width:var(--size); }
+  .drift--ol { left:-8px; }
+  .drift--or { right:-8px; }
+  .drift svg { width:var(--size); margin-bottom:calc(var(--size) * 1.35); }
+  .drift svg:nth-child(even) { transform:none; }
+  .drift--or svg, .drift--ir svg { transform:scaleX(-1); }
+  .drift--ol > div { transform:translateY(var(--drift, 0px)); }
+  .drift--or > div { transform:translateY(calc(var(--drift, 0px) * -1)); }
+}
+@media (min-width:1100px) {
+  .drift--il, .drift--ir { display:block; }
+  .drift--il { left:15%; }
+  .drift--ir { right:15%; }
+  .drift--il > div, .drift--ir > div { margin-top:-460px; }
+  .drift--ir > div { transform:translateY(var(--drift, 0px)); }
+}
+
+.about .lead { margin-bottom:36px; font:400 clamp(21px, 3.6vw, 32px)/2 "Noto Serif JP", serif; letter-spacing:.1em; }
+.about p + p { margin-top:28px; }
+.walkers { position:absolute; left:0; right:0; top:0; height:0; z-index:2; color:var(--ink); --peng-body:var(--base); }
+.walkers .w { position:absolute; bottom:-6px; width:58px; height:94px; }
+.walkers .w1 { left:8%; }
+.walkers .w2 { left:calc(8% + 56px); width:52px; height:82px; }
+.walkers .w3 { right:9%; width:46px; height:72px; transform:scaleX(-1); }
+
+/* 右から左に流すお店の写真 */
+.photos { overflow:hidden; }
+.photos__track { display:flex; width:max-content; animation:marquee 29s linear infinite paused; will-change:transform; }
+.photos__track.is-moving { animation-play-state:running; }
+.photo { display:flex; align-items:center; justify-content:center; margin:0; background:var(--soft); color:var(--ink); font-size:12px; text-align:center; overflow:hidden; }
+.photo img { width:100%; height:100%; object-fit:cover; }
+.info__photo img { object-position:50% 48%; }
+.photos .photo { flex:none; width:210px; height:280px; }
+.photos .photo:nth-child(even) { background:var(--season-bg); }
+@media (min-width:768px) { .photos .photo { width:300px; height:400px; } }
+
+/* marquee */
+.marquee { overflow:hidden; padding:0 0 48px; background:var(--base); color:var(--ink); --peng-body:var(--base); }
+section.access { padding-bottom:48px; }
+.marquee__track { display:flex; align-items:center; gap:30px; width:max-content; padding-right:30px; opacity:.35; animation:marquee 110s linear infinite; }
+.marquee__track > img { height:32px; width:auto; max-width:none; }
+.marquee__track > svg { width:20px; height:32px; flex:none; }
+@keyframes marquee { to { transform:translateX(-50%); } }
+
+/* menu */
+.note-strong { text-align:center; font-weight:500; margin-bottom:40px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:24px; max-width:1120px; margin:0 auto; }
+.card__in { height:100%; border:1px solid var(--line); background:#fff; text-align:center; padding-bottom:24px; }
+.card__img { aspect-ratio:4/3; overflow:hidden; }
+.card__img img { width:100%; height:100%; object-fit:contain; }
+.pill { display:table; margin:20px auto 12px; padding:5px 26px; border:1px solid var(--line); border-radius:999px; font:500 13px/1.5 "Plus Jakarta Sans", "Zen Kaku Gothic Antique", sans-serif; }
+.pill small { font-size:11px; }
+.card h3 { padding:0 16px; font:500 17px/1.8 "Noto Serif JP", serif; }
+.card__text { padding:8px 22px 0; font-size:13.5px; line-height:1.9; text-align:left; }
+.price { margin-top:10px; font-size:19px; font-weight:500; }
+.price small { font-size:12px; font-weight:500; }
+
+/* season */
+.season { background:var(--season-bg); text-align:center; }
+.season .title { margin-bottom:12px; }
+.season__lead { margin-bottom:40px; font:400 19px/1.8 "Noto Serif JP", serif; }
+.plates { display:grid; gap:28px; max-width:1120px; margin:0 auto; }
+@media (min-width:600px) { .plates { grid-template-columns:repeat(2, 1fr); max-width:720px; } }
+@media (min-width:1100px) { .plates { grid-template-columns:repeat(4, 1fr); max-width:1120px; } .plates .plate__in { padding-left:12px; padding-right:12px; } .plates .plate h3 { font-size:15px; letter-spacing:0; } }
+.plate__in { height:100%; background:#fff; color:var(--ink); padding:14px 20px 28px; }
+.plate img { width:100%; aspect-ratio:1; object-fit:cover; }
+.plate h3 { font:500 17px/1.8 "Noto Serif JP", serif; margin:8px 0; }
+.plate h3 small { font-size:13px; }
+.plate p { font-size:13.5px; line-height:1.9; text-align:left; }
+.plate .tag { display:table; margin-left:auto; margin-right:auto; }
+.tag { display:inline-block; margin-top:14px; padding:0 14px; border:1px solid currentColor; font-size:12px !important; }
+.season__more { margin-top:36px; }
+
+/* スマホのメニューと季節限定は、下から来たカードが上に重なっていく */
+@media (max-width:767px) {
+  .stack { display:flex; flex-direction:column; gap:20px; }
+  .card__in { padding-bottom:16px; }
+  .card .pill { margin:8px auto 6px; padding:3px 22px; }
+  .card .card__text { padding-top:4px; line-height:1.75; }
+  .card .price { margin-top:4px; }
+
+  /* 「Menu」「季節限定」の見出しは上に残す */
+  .menu__head { position:sticky; top:0; z-index:2; margin:-18px -24px 24px; padding:18px 24px 16px; min-height:72px; background:var(--base); }
+  .menu .menu__head .title { margin-bottom:0; }
+  .season__head { position:sticky; top:0; z-index:2; margin:-12px -24px 0; padding:12px 24px 8px; background:var(--season-bg); }
+  .header.is-scrolled.is-clear:not(.is-open) { background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; } /* 見出しがヘッダーの段に入る間は帯を消す */
+  .season .season__head .title { margin-bottom:4px; }
+  .season__head .season__lead { margin:0; }
+  .plates { margin-top:12px; }
+  .plate__in { padding:10px 18px 18px; border:1px solid var(--line); }
+  .plate h3 { margin:4px 0; font-size:15.5px; line-height:1.6; }
+  .plate p { font-size:12.5px; line-height:1.75; }
+  .plate .tag { margin-top:8px; }
+
+  .stack.is-stack { gap:0; }
+  .stack.is-stack > li { position:sticky; top:var(--stick); margin-bottom:28px; padding-top:calc(var(--i) * 10px); padding-bottom:calc((3 - var(--i)) * 10px); }
+  .stack.is-stack > li > div { height:var(--card-h); transform-origin:50% 0; box-shadow:0 -6px 18px rgba(74,59,50,.1); }
+  .stack.is-stack .card__img, .stack.is-stack .plate img { aspect-ratio:auto; height:var(--img-h); object-fit:contain; } /* 絵の高さは js/main.js が画面に合わせて決める */
+  .stack.is-stack::after { content:""; height:12vh; }
+}
+
+/* information / access / faq */
+.info { background:var(--info-bg); color:var(--info-ink); }
+section.info { padding-top:0; }
+.info__photo { height:300px; margin:0 -24px 72px; background:var(--season-bg); }
+@media (min-width:768px) { .info__photo { height:520px; } }
+.info dl { max-width:560px; margin:0 auto; }
+.info dl > div { display:grid; grid-template-columns:7.5em 1fr; gap:12px; padding:18px 0; border-bottom:1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.info dt { font-weight:500; }
+.info small { display:block; font-size:12px; opacity:.85; line-height:1.8; }
+.access { text-align:center; }
+.access p { margin-bottom:20px; }
+.map { display:block; width:100%; max-width:720px; height:340px; margin:28px auto; border:1px solid var(--line); background:#eee; }
+.btn { display:inline-block; padding:10px 34px; border:1px solid var(--line); border-radius:999px; font-weight:500; text-decoration:none; transition:background .2s, color .2s; }
+.btn:hover { background:var(--ink); color:var(--base); }
+.faq { max-width:680px; margin:0 auto; padding-top:20px !important; }
+details { border-bottom:1px solid var(--line); }
+summary { position:relative; padding:18px 36px 18px 0; font-weight:500; cursor:pointer; list-style:none; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:"+"; position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:22px; font-weight:400; }
+details[open] summary::after { content:"−"; }
+details p { padding-bottom:20px; }
+
+.footer { position:relative; background:var(--deep); color:var(--on-deep); text-align:center; padding:64px 24px 96px; --peng-body:var(--base); }
+.footer__peng { width:52px; height:84px; margin:-106px auto 30px; color:var(--ink); }
+.footer img { width:180px; margin:0 auto 20px; }
+.copy { font-size:12px; opacity:.8; }
+
+/* Instagramのロゴ */
+.insta { width:28px; height:28px; }
+.insta-link { display:inline-block; padding:8px; }
+.info dd .insta-link { display:block; width:max-content; margin:-7px 0 0 -8px; padding:8px 8px 2px; }
+.nav .insta-link { display:block; width:max-content; margin:0 auto; padding:12px 24px; }
+.season__more + .insta-link { margin-top:8px; }
+
+@media (max-width:640px) {
+  .sp { display:inline; }
+  .about p, .access p { font-size:14px; }
+  .hero__logo { width:64.8vw; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .marquee__track, .photos__track { animation:none; }
+  .hero__media { position:absolute; height:100%; }
+}

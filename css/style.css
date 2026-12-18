@@ -52,6 +52,8 @@ a { color:inherit; }
 .hero__body { position:relative; z-index:1; padding:0 24px; }
 .hero__logo { width:min(72vw, 420px); margin:0 auto; }
 .hero__catch { margin-top:26px; font:600 clamp(21px, 2.9vw, 32px)/1.9 "Noto Serif JP", serif; letter-spacing:.2em; text-shadow:0 0 2px rgba(0,0,0,.5), 0 1px 12px rgba(0,0,0,.6); }
+/* パソコン幅では細め（スマホは太め） */
+@media (min-width:768px) { .hero__catch { font-weight:400; } }
 .hero__logo img { filter:drop-shadow(0 1px 8px rgba(0,0,0,.35)); }
 .hero__status { position:absolute; z-index:1; left:50%; bottom:124px; transform:translateX(-50%); width:max-content; max-width:92vw; padding:8px 24px; border-radius:28px; background:rgba(255,255,255,.94); color:var(--ink); font-size:clamp(16px, 4.5vw, 19px); font-weight:500; line-height:1.6; text-align:center; white-space:pre-line; }
 

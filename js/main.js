@@ -88,6 +88,12 @@ Promise.all([...photos.querySelectorAll("img")].map((img) => img.decode().catch(
 // スマホのメニューと季節限定：カードを重ねる。下になったカードは少しずつ小さくなる
 const phone = matchMedia("(max-width:767px)");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
+// 期間限定の終了：data-until（含む）を過ぎたら日本時間で自動的に外す。?d=2026-12-26 で確認できる
+(function () {
+  const today = new URLSearchParams(location.search).get("d") || key(japanNow());
+  document.querySelectorAll("[data-until]").forEach((el) => { if (today > el.dataset.until) el.remove(); });
+})();
+
 const stacks = [...document.querySelectorAll(".stack")].map((list) => {
   const items = [...list.children];
   items.forEach((li, i) => li.style.setProperty("--i", i));

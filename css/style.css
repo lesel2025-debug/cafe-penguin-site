@@ -92,7 +92,7 @@ section:not(.hero) { padding:88px 24px; }
 
 .about .lead { margin-bottom:36px; font:400 clamp(21px, 3.6vw, 32px)/2 "Noto Serif JP", serif; letter-spacing:.1em; }
 .about p + p { margin-top:28px; }
-.walkers { position:absolute; left:0; right:0; top:0; height:0; z-index:2; color:var(--ink); --peng-body:var(--base); }
+.walkers { position:absolute; left:0; right:0; top:0; height:0; z-index:2; color:var(--deep); --peng-body:var(--base); }
 .walkers .w { position:absolute; bottom:-6px; width:58px; height:94px; }
 .walkers .w1 { left:8%; }
 .walkers .w2 { left:calc(8% + 56px); width:52px; height:82px; }
@@ -110,9 +110,9 @@ section:not(.hero) { padding:88px 24px; }
 @media (min-width:768px) { .photos .photo { width:300px; height:400px; } }
 
 /* marquee */
-.marquee { overflow:hidden; padding:0 0 48px; background:var(--base); color:var(--ink); --peng-body:var(--base); }
+.marquee { overflow:hidden; padding:0 0 48px; background:var(--base); color:var(--deep); --peng-body:var(--base); }
 section.access { padding-bottom:48px; }
-.marquee__track { display:flex; align-items:center; gap:30px; width:max-content; padding-right:30px; opacity:.35; animation:marquee 110s linear infinite; }
+.marquee__track { display:flex; align-items:center; gap:30px; width:max-content; padding-right:30px; opacity:.6; animation:marquee 110s linear infinite; }
 .marquee__track > img { height:32px; width:auto; max-width:none; }
 .marquee__track > svg { width:20px; height:32px; flex:none; }
 @keyframes marquee { to { transform:translateX(-50%); } }
@@ -203,7 +203,7 @@ details[open] summary::after { content:"−"; }
 details p { padding-bottom:20px; }
 
 .footer { position:relative; background:var(--deep); color:var(--on-deep); text-align:center; padding:64px 24px 96px; --peng-body:var(--base); }
-.footer__peng { width:52px; height:84px; margin:-106px auto 30px; color:var(--ink); }
+.footer__peng { width:52px; height:84px; margin:-106px auto 30px; color:var(--line); }
 .footer img { width:180px; margin:0 auto 20px; }
 .copy { font-size:12px; opacity:.8; }
 

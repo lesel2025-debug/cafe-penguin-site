@@ -185,6 +185,12 @@ section.info { padding-top:0; }
 .info small { display:block; font-size:12px; opacity:.85; line-height:1.8; }
 .access { text-align:center; }
 .access p { margin-bottom:20px; }
+.route { list-style:none; display:flex; gap:14px; margin:32px -24px 0; padding:0 24px 6px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 24px; counter-reset:step; -webkit-overflow-scrolling:touch; }
+.route li { flex:0 0 68%; scroll-snap-align:start; counter-increment:step; }
+.route img { width:100%; aspect-ratio:4/5; object-fit:cover; border:1px solid var(--line); }
+.access .route p { margin:12px 0 0; font-size:13px; line-height:1.8; }
+.route p::before { content:counter(step); display:block; width:22px; height:22px; margin:0 auto 6px; border:1px solid var(--line); border-radius:50%; font-size:12px; line-height:20px; }
+@media (min-width:768px) { .route { max-width:860px; margin:40px auto 0; padding:0; overflow:visible; gap:20px; } .route li { flex:1 1 0; } }
 .map { display:block; width:100%; max-width:720px; height:340px; margin:28px auto; border:1px solid var(--line); background:#eee; }
 .btn { display:inline-block; padding:10px 34px; border:1px solid var(--line); border-radius:999px; font-weight:500; text-decoration:none; transition:background .2s, color .2s; }
 .btn:hover { background:var(--ink); color:var(--base); }

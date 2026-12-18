@@ -1,4 +1,5 @@
 /* 配色：B はちみつと生成り（秋冬）/ C くすみブルー（かき氷の時期）。切り替えは js/main.js */
+:root { --peng-line:color-mix(in srgb, var(--deep) 70%, #000); }
 :root, [data-theme="b"] { --base:#fffaf2; --ink:#4a3b32; --line:#c3ab6f; --about-bg:#f7eedb; --about-ink:#4a3b32; --deep:#a78d4f; --on-deep:#fffaf2; --info-bg:#f7eedb; --info-ink:#4a3b32; --season-bg:#efe2c2; --soft:#f4ecdc; --bar:rgba(255,250,242,.45); --bar-ink:#4a3b32; --logo-filter:brightness(0) opacity(.78); }
 [data-theme="c"] { --base:#fcf9f3; --ink:#3d4b5c; --line:#a9bac7; --about-bg:#e4edf1; --about-ink:#3d4b5c; --deep:#7b91a5; --on-deep:#fcf9f3; --info-bg:#e4edf1; --info-ink:#3d4b5c; --season-bg:#f6ecd0; --soft:#e9f0f3; --bar:rgba(252,249,243,.45); --bar-ink:#3d4b5c; --logo-filter:brightness(0) opacity(.72); }
 
@@ -50,9 +51,9 @@ a { color:inherit; }
 .hero__dots::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse 75% 26% at 50% 53%, rgba(0,0,0,.34), transparent 100%), rgba(0,0,0,.06); }
 .hero__body { position:relative; z-index:1; padding:0 24px; }
 .hero__logo { width:min(72vw, 420px); margin:0 auto; }
-.hero__catch { margin-top:26px; font:400 clamp(17px, 2.4vw, 26px)/1.9 "Noto Serif JP", serif; letter-spacing:.2em; text-shadow:0 0 2px rgba(0,0,0,.5), 0 1px 12px rgba(0,0,0,.6); }
+.hero__catch { margin-top:26px; font:600 clamp(17px, 2.4vw, 26px)/1.9 "Noto Serif JP", serif; letter-spacing:.2em; text-shadow:0 0 2px rgba(0,0,0,.5), 0 1px 12px rgba(0,0,0,.6); }
 .hero__logo img { filter:drop-shadow(0 1px 8px rgba(0,0,0,.35)); }
-.hero__status { position:absolute; z-index:1; left:50%; bottom:124px; transform:translateX(-50%); width:max-content; max-width:92vw; padding:6px 18px; border-radius:999px; background:rgba(255,255,255,.94); color:var(--ink); font-size:13px; }
+.hero__status { position:absolute; z-index:1; left:50%; bottom:124px; transform:translateX(-50%); width:max-content; max-width:92vw; padding:8px 24px; border-radius:28px; background:rgba(255,255,255,.94); color:var(--ink); font-size:clamp(15px, 4.2vw, 19px); font-weight:500; line-height:1.6; text-align:center; }
 
 .title { display:table; margin:0 auto 40px; padding:0 2px 6px; border-bottom:1px solid currentColor; font:500 24px/1.3 "Plus Jakarta Sans", sans-serif; letter-spacing:.08em; }
 section:not(.hero) { padding:88px 24px; }
@@ -92,7 +93,7 @@ section:not(.hero) { padding:88px 24px; }
 
 .about .lead { margin-bottom:36px; font:400 clamp(21px, 3.6vw, 32px)/2 "Noto Serif JP", serif; letter-spacing:.1em; }
 .about p + p { margin-top:28px; }
-.walkers { position:absolute; left:0; right:0; top:0; height:0; z-index:2; color:var(--deep); --peng-body:var(--base); }
+.walkers { position:absolute; left:0; right:0; top:0; height:0; z-index:2; color:var(--peng-line); --peng-body:var(--base); }
 .walkers .w { position:absolute; bottom:-6px; width:58px; height:94px; }
 .walkers .w1 { left:8%; }
 .walkers .w2 { left:calc(8% + 56px); width:52px; height:82px; }
@@ -110,7 +111,7 @@ section:not(.hero) { padding:88px 24px; }
 @media (min-width:768px) { .photos .photo { width:300px; height:400px; } }
 
 /* marquee */
-.marquee { overflow:hidden; padding:0 0 48px; background:var(--base); color:var(--deep); --peng-body:var(--base); }
+.marquee { overflow:hidden; padding:0 0 48px; background:var(--base); color:var(--peng-line); --peng-body:var(--base); }
 section.access { padding-bottom:48px; }
 .marquee__track { display:flex; align-items:center; gap:30px; width:max-content; padding-right:30px; opacity:.6; animation:marquee 110s linear infinite; }
 .marquee__track > img { height:32px; width:auto; max-width:none; }
@@ -203,7 +204,7 @@ details[open] summary::after { content:"−"; }
 details p { padding-bottom:20px; }
 
 .footer { position:relative; background:var(--deep); color:var(--on-deep); text-align:center; padding:64px 24px 96px; --peng-body:var(--base); }
-.footer__peng { width:52px; height:84px; margin:-106px auto 30px; color:var(--line); }
+.footer__peng { width:52px; height:84px; margin:-106px auto 30px; color:var(--peng-line); }
 .footer img { width:180px; margin:0 auto 20px; }
 .copy { font-size:12px; opacity:.8; }
 

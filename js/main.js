@@ -29,7 +29,7 @@ function statusText(now) {
   do { next.setDate(next.getDate() + 1); } while (!isOpenDay(next));
   const head = isOpenDay(now) ? "本日の営業は終了しました" : "今日はお休みです";
   const far = (next - now) / 86400000 > 3; // 4日以上先なら日付も書く（年始など）
-  const when = far ? `${next.getMonth() + 1}/${next.getDate()}（${WEEK[next.getDay()]}）` : `${WEEK[next.getDay()]}曜`;
+  const when = far ? `${next.getMonth() + 1}/${next.getDate()}(${WEEK[next.getDay()]})` : `${WEEK[next.getDay()]}曜`;
   return `${head}\n次は${when} 12:00から`; // \n は画面で改行になる（CSS: white-space:pre-line）
 }
 // 配色：かき氷の時期（4〜9月）はC、それ以外はB。かき氷の期間が変わったら下の月を直す

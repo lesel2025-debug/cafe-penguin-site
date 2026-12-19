@@ -1,6 +1,7 @@
 // 今日の営業状況（日本時間）。祝日と臨時休業は下のリストに足す
 const HOLIDAYS = ["2027-01-01", "2027-01-11", "2027-02-11", "2027-02-23", "2027-03-22", "2027-04-29", "2027-05-03", "2027-05-04", "2027-05-05", "2027-07-19", "2027-08-11", "2027-09-20", "2027-09-23", "2027-10-11", "2027-11-03", "2027-11-23"];
-const CLOSED_DAYS = []; // 臨時休業の日付（例："2026-12-31"）
+const CLOSED_DAYS = ["2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04"]; // 臨時休業の日付（お正月休み）
+const EXTRA_OPEN_DAYS = ["2026-12-29", "2026-12-30"]; // 通常は休みだが営業する日（17:00まで）
 
 const OPEN_WEEKDAYS = [0, 1, 5, 6]; // 日・月・金・土
 const WEEK = "日月火水木金土";
@@ -12,6 +13,7 @@ function key(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 function isOpenDay(d) {
+  if (EXTRA_OPEN_DAYS.includes(key(d))) return true;
   return OPEN_WEEKDAYS.includes(d.getDay()) && !CLOSED_DAYS.includes(key(d));
 }
 function closingHour(d) {
@@ -26,7 +28,9 @@ function statusText(now) {
   const next = new Date(now);
   do { next.setDate(next.getDate() + 1); } while (!isOpenDay(next));
   const head = isOpenDay(now) ? "本日の営業は終了しました" : "今日はお休みです";
-  return `${head}\n次は${WEEK[next.getDay()]}曜 12:00から`; // \n は画面で改行になる（CSS: white-space:pre-line）
+  const far = (next - now) / 86400000 > 3; // 4日以上先なら日付も書く（年始など）
+  const when = far ? `${next.getMonth() + 1}/${next.getDate()}（${WEEK[next.getDay()]}）` : `${WEEK[next.getDay()]}曜`;
+  return `${head}\n次は${when} 12:00から`; // \n は画面で改行になる（CSS: white-space:pre-line）
 }
 // 配色：かき氷の時期（4〜9月）はC、それ以外はB。かき氷の期間が変わったら下の月を直す
 // （URLの末尾に ?color=c や ?color=b を付けると、時期に関係なく確認できる）

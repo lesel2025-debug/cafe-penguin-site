@@ -236,6 +236,7 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 .info dd .insta-link { display:block; width:max-content; margin:-7px 0 0 -8px; padding:8px 8px 2px; }
 .nav .insta-link { display:block; width:max-content; margin:0 auto; padding:12px 24px; }
 .season__more + .insta-link { margin-top:8px; }
+.menu__more { text-align:center; }
 
 @media (max-width:640px) {
   .sp { display:inline; }

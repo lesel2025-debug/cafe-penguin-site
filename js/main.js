@@ -41,7 +41,14 @@ document.documentElement.dataset.theme = ["b", "c"].includes(color)
   : KAKIGORI_MONTHS.includes(japanNow().getMonth() + 1) ? "c" : "b";
 
 const status = document.getElementById("status");
-status.textContent = statusText(japanNow());
+// 数字（時刻や日付）は日本語より小さく見えるので、少し大きくする（大きさはCSSの .hero__status .num）
+status.replaceChildren(...statusText(japanNow()).split(/([0-9][0-9:/]*)/).map((part, i) => {
+  if (i % 2 === 0) return part;
+  const num = document.createElement("span");
+  num.className = "num";
+  num.textContent = part;
+  return num;
+}));
 status.hidden = false;
 
 // 動画があれば仮の画像と入れ替える

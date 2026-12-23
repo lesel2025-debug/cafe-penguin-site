@@ -196,6 +196,7 @@ section.info { padding-top:0; }
 .route p::before { content:counter(step); display:block; width:22px; height:22px; margin:0 auto 6px; border:1px solid var(--line); border-radius:50%; font-size:12px; line-height:20px; }
 @media (min-width:768px) { .route { max-width:860px; margin:40px auto 0; padding:0; overflow:visible; gap:20px; } .route li { flex:1 1 0; } }
 .map { display:block; width:100%; max-width:720px; height:340px; margin:28px auto; border:1px solid var(--line); background:#eee; }
+@media (min-width:768px) { .map { max-width:860px; } } /* 行き方の写真（.route）と同じ幅 */
 .btn { display:inline-block; padding:10px 34px; border:1px solid var(--line); border-radius:999px; font-weight:500; text-decoration:none; transition:background .2s, color .2s; }
 .btn:hover { background:var(--ink); color:var(--base); }
 .faq { max-width:680px; margin:0 auto; padding-top:20px !important; }

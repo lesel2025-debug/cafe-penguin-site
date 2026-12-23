@@ -186,6 +186,22 @@ section.info { padding-top:0; }
 .info dl { max-width:560px; margin:0 auto; }
 .info dl > div { display:grid; grid-template-columns:7.5em 1fr; gap:12px; padding:18px 0; border-bottom:1px solid color-mix(in srgb, currentColor 30%, transparent); }
 .info dt { font-weight:500; }
+/* 営業カレンダー（中身は js/main.js。丸の塗り＝18時まで、輪＝17時まで） */
+.cal { position:relative; max-width:360px; margin:52px auto 24px; padding:12px 10px 14px; background:var(--base); color:var(--ink); border:1px solid var(--line); border-radius:18px; text-align:center; }
+.cal[hidden] { display:none; }
+.cal__peng { position:absolute; right:24px; top:-42px; width:38px; height:46px; color:var(--peng-line); }
+.cal__head { display:flex; align-items:center; justify-content:space-between; }
+.cal__month { margin:0; font:400 28px/1.4 "Marcellus SC", serif; }
+.cal__nav { width:44px; height:44px; padding:0; border:0; background:none; color:inherit; font-size:26px; cursor:pointer; }
+.cal__nav:disabled { opacity:.2; cursor:default; }
+.cal__grid { display:grid; grid-template-columns:repeat(7,1fr); row-gap:4px; margin-top:6px; }
+.cal__week { font-size:11px; opacity:.75; }
+.cal__day { width:34px; height:34px; margin:0 auto; border:1.5px solid transparent; border-radius:50%; line-height:31px; }
+.cal__day.is-closed { opacity:.38; }
+.cal__day.is-17, .cal__key .is-17 { border:1.5px solid var(--deep); }
+.cal__day.is-18, .cal__key .is-18 { border:1.5px solid var(--deep); background:var(--deep); color:var(--on-deep); }
+.cal__key { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 14px; margin:10px 0 0; padding:0; list-style:none; font-size:11px; }
+.cal__key i { display:inline-block; width:12px; height:12px; margin-right:5px; border-radius:50%; vertical-align:-1px; }
 .info small { display:block; font-size:12px; opacity:.85; line-height:1.8; }
 .access { text-align:center; }
 .access p { margin-bottom:20px; }

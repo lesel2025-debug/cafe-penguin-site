@@ -181,3 +181,38 @@ function setMenu(open) {
 btn.addEventListener("click", () => setMenu(btn.getAttribute("aria-expanded") !== "true"));
 nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
+// 営業カレンダー（今月と来月）。休み・営業時間は上の予定表と同じものを使う
+const cal = document.getElementById("cal");
+const calMonth = cal.querySelector(".cal__month");
+const calGrid = cal.querySelector(".cal__grid");
+const calButtons = cal.querySelectorAll(".cal__nav");
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+function calCell(text, className, label) {
+  const cell = document.createElement("div");
+  cell.className = className;
+  cell.textContent = text;
+  if (label) { cell.setAttribute("role", "img"); cell.setAttribute("aria-label", label); }
+  return cell;
+}
+function showMonth(step) {
+  const now = japanNow();
+  const first = new Date(now.getFullYear(), now.getMonth() + step, 1);
+  const y = first.getFullYear();
+  const m = first.getMonth();
+  const cells = [...WEEK].map((w) => calCell(w, "cal__week"));
+  for (let i = 0; i < first.getDay(); i++) cells.push(calCell("", ""));
+  for (let day = 1; day <= new Date(y, m + 1, 0).getDate(); day++) {
+    const d = new Date(y, m, day);
+    const open = isOpenDay(d);
+    const end = closingHour(d);
+    cells.push(calCell(day, `cal__day ${open ? `is-${end}` : "is-closed"}`, `${m + 1}月${day}日 ${open ? `12:00〜${end}:00` : "お休み"}`));
+  }
+  calGrid.replaceChildren(...cells);
+  calMonth.textContent = MONTHS[m];
+  calButtons.forEach((b) => { b.disabled = Number(b.dataset.step) === step; });
+}
+calButtons.forEach((b) => b.addEventListener("click", () => showMonth(Number(b.dataset.step))));
+showMonth(0);
+cal.hidden = false;

@@ -1,7 +1,7 @@
 /* 配色：B はちみつと生成り（秋冬）/ C くすみブルー（かき氷の時期）。切り替えは js/main.js */
 :root { --peng-line:color-mix(in srgb, var(--deep) 70%, #000); }
-:root, [data-theme="b"] { --base:#fffaf2; --ink:#4a3b32; --line:#c3ab6f; --about-bg:#f7eedb; --about-ink:#4a3b32; --deep:#a78d4f; --on-deep:#fffaf2; --info-bg:#f7eedb; --info-ink:#4a3b32; --season-bg:#efe2c2; --soft:#f4ecdc; --bar:rgba(255,250,242,.45); --bar-ink:#4a3b32; --logo-filter:brightness(0) opacity(.78); }
-[data-theme="c"] { --base:#fcf9f3; --ink:#3d4b5c; --line:#a9bac7; --about-bg:#e4edf1; --about-ink:#3d4b5c; --deep:#7b91a5; --on-deep:#fcf9f3; --info-bg:#e4edf1; --info-ink:#3d4b5c; --season-bg:#f6ecd0; --soft:#e9f0f3; --bar:rgba(252,249,243,.45); --bar-ink:#3d4b5c; --logo-filter:brightness(0) opacity(.72); }
+:root, [data-theme="b"] { --faq-q:#8f6420; --base:#fffaf2; --ink:#4a3b32; --line:#c3ab6f; --about-bg:#f7eedb; --about-ink:#4a3b32; --deep:#a78d4f; --on-deep:#fffaf2; --info-bg:#f7eedb; --info-ink:#4a3b32; --season-bg:#efe2c2; --soft:#f4ecdc; --bar:rgba(255,250,242,.45); --bar-ink:#4a3b32; --logo-filter:brightness(0) opacity(.78); }
+[data-theme="c"] { --faq-q:#46688a; --base:#fcf9f3; --ink:#3d4b5c; --line:#a9bac7; --about-bg:#e4edf1; --about-ink:#3d4b5c; --deep:#7b91a5; --on-deep:#fcf9f3; --info-bg:#e4edf1; --info-ink:#3d4b5c; --season-bg:#f6ecd0; --soft:#e9f0f3; --bar:rgba(252,249,243,.45); --bar-ink:#3d4b5c; --logo-filter:brightness(0) opacity(.72); }
 
 *, *::before, *::after { box-sizing:border-box; }
 html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
@@ -201,7 +201,7 @@ section.info { padding-top:0; }
 .btn:hover { background:var(--ink); color:var(--base); }
 section.faq { padding:72px max(24px, calc(50% - 316px)) 88px; background:var(--info-bg); color:var(--info-ink); } /* Accessと色を分ける。中身の幅は632pxまで */
 details { border-bottom:1px solid var(--line); }
-summary { position:relative; padding:18px 36px 18px 0; font-weight:500; cursor:pointer; list-style:none; }
+summary { position:relative; padding:18px 36px 18px 0; color:var(--faq-q); font-weight:500; cursor:pointer; list-style:none; }
 summary::-webkit-details-marker { display:none; }
 summary::after { content:"+"; position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:22px; font-weight:400; }
 details[open] summary::after { content:"−"; }

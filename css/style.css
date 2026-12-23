@@ -209,6 +209,7 @@ details p { padding-bottom:20px; }
 .footer { position:relative; background:var(--deep); color:var(--on-deep); text-align:center; padding:64px 24px 96px; --peng-body:var(--base); }
 .footer__peng { width:52px; height:84px; margin:-106px auto 30px; color:var(--peng-line); }
 .footer img { width:180px; margin:0 auto 20px; }
+.footer__logo { display:block; width:180px; margin:0 auto; }
 .copy { font-size:12px; opacity:.8; }
 
 /* Instagramのロゴ */

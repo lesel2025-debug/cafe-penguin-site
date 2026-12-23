@@ -216,3 +216,20 @@ function showMonth(step) {
 calButtons.forEach((b) => b.addEventListener("click", () => showMonth(Number(b.dataset.step))));
 showMonth(0);
 cal.hidden = false;
+
+// ペンギンをタップすると、ぴょこっと跳ねる（「視差効果を減らす」設定の人には動かさない）
+if (!still.matches) {
+  document.querySelectorAll(".walkers .w, .cal__peng, .footer__peng").forEach((peng) => {
+    peng.classList.add("is-tappable");
+    peng.addEventListener("click", () => {
+      if (peng.getAnimations().length) return; // 跳ねている間の連打は無視
+      peng.animate([
+        { translate: "0 0", rotate: "0deg" },
+        { translate: "0 -24px", rotate: "-9deg", offset: .32 },
+        { translate: "0 0", rotate: "0deg", offset: .56 },
+        { translate: "0 -9px", rotate: "7deg", offset: .76 },
+        { translate: "0 0", rotate: "0deg" },
+      ], { duration: 750, easing: "ease-in-out" });
+    });
+  });
+}

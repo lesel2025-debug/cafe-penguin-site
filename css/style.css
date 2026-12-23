@@ -98,6 +98,7 @@ section:not(.hero) { padding:88px 24px; }
 .about p + p { margin-top:28px; }
 .walkers { position:absolute; left:0; right:0; top:0; height:0; z-index:2; color:var(--peng-line); --peng-body:var(--base); }
 .walkers .w { position:absolute; bottom:-6px; width:58px; height:94px; }
+.is-tappable { cursor:pointer; transform-origin:50% 100%; -webkit-tap-highlight-color:transparent; }
 .walkers .w1 { left:8%; }
 .walkers .w2 { left:calc(8% + 56px); width:52px; height:82px; }
 .walkers .w3 { right:9%; width:46px; height:72px; transform:scaleX(-1); }
@@ -224,21 +225,18 @@ details[open] summary::after { content:"−"; }
 details p { padding-bottom:20px; }
 details p a { color:var(--faq-q); text-decoration:underline; text-underline-offset:4px; }
 
-/* 英語の案内（FAQの下。背景はSeasonと同じ濃いめのクリーム） */
-section.en { padding:72px 24px 88px; text-align:center; background:var(--season-bg); color:var(--ink); }
-.en__lead { max-width:420px; margin:0 auto 24px; }
-.en__card { max-width:420px; margin:0 auto; padding:6px 20px 8px; background:var(--base); border:1px solid var(--line); border-radius:18px; text-align:left; }
-.en__card div { display:grid; grid-template-columns:5.6em 1fr; gap:12px; padding:14px 0; border-bottom:1px solid color-mix(in srgb, currentColor 22%, transparent); font-size:14px; line-height:1.7; }
-.en__card div:last-child { border-bottom:0; }
-.en__card dt { font-weight:700; }
-.en__addr { display:block; margin-top:6px; }
-.en .btn { margin-top:24px; }
-
 .footer { position:relative; background:var(--deep); color:var(--on-deep); text-align:center; padding:64px 24px 96px; --peng-body:var(--base); }
 .footer__peng { width:52px; height:84px; margin:-106px auto 30px; color:var(--peng-line); }
 .footer img { width:180px; margin:0 auto 20px; }
 .footer__logo { display:block; width:180px; margin:0 auto; }
 .copy { font-size:12px; opacity:.8; }
+/* 英語の案内（footerの中、枠なし） */
+.footer__en { max-width:330px; margin:36px auto 32px; padding-top:32px; border-top:1px solid color-mix(in srgb, currentColor 40%, transparent); font-size:13px; line-height:1.75; text-align:left; scroll-margin-top:88px; }
+.footer__en h2 { margin:0 0 14px; font:400 22px/1.4 "Marcellus SC", serif; text-align:center; }
+.footer__en > p { margin:0 0 20px; text-align:center; }
+.footer__en dl div { display:grid; grid-template-columns:6.6em 1fr; gap:10px; margin-top:10px; }
+.footer__en dt { font-weight:700; }
+.footer__en .en__addr { display:block; margin-top:6px; }
 
 /* Instagramのロゴ */
 .insta { width:28px; height:28px; }

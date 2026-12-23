@@ -206,6 +206,7 @@ summary::-webkit-details-marker { display:none; }
 summary::after { content:"+"; position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:22px; font-weight:400; }
 details[open] summary::after { content:"−"; }
 details p { padding-bottom:20px; }
+details p a { color:var(--faq-q); text-decoration:underline; text-underline-offset:4px; }
 
 .footer { position:relative; background:var(--deep); color:var(--on-deep); text-align:center; padding:64px 24px 96px; --peng-body:var(--base); }
 .footer__peng { width:52px; height:84px; margin:-106px auto 30px; color:var(--peng-line); }

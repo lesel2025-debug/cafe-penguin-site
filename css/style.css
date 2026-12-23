@@ -32,7 +32,7 @@ a { color:inherit; }
 .menu-btn[aria-expanded="true"] span:nth-child(3) { transform:translateY(-11px) rotate(-45deg); }
 .nav { position:fixed; inset:0; z-index:20; background:var(--deep); color:var(--on-deep); display:grid; place-items:center; opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s; }
 .nav.is-open { opacity:1; visibility:visible; }
-.nav a { display:block; padding:12px 24px; text-align:center; text-decoration:none; font:400 30px/1.4 "Bodoni Moda", serif; }
+.nav a { display:block; padding:12px 24px; text-align:center; text-decoration:none; font:400 30px/1.4 "Marcellus SC", serif; }
 
 /* hero */
 .hero { position:relative; clip-path:inset(0); height:100vh; height:100svh; min-height:520px; overflow:hidden; background:#6f6258; color:#fff; display:grid; place-items:center; text-align:center; }
@@ -58,7 +58,7 @@ a { color:inherit; }
 .hero__status { position:absolute; z-index:1; left:50%; bottom:124px; transform:translateX(-50%); width:max-content; max-width:92vw; padding:8px 24px; border-radius:28px; background:rgba(255,255,255,.94); color:var(--ink); font-size:clamp(16px, 4.5vw, 19px); font-weight:500; line-height:1.6; text-align:center; white-space:pre-line; }
 .hero__status .num { font-size:1.18em; line-height:1; }
 
-.title { display:table; margin:0 auto 40px; padding:0 2px 6px; border-bottom:1px solid currentColor; font:400 38px/1.3 "Bodoni Moda", serif; letter-spacing:.04em; }
+.title { display:table; margin:0 auto 40px; padding:0 2px 6px; border-bottom:1px solid currentColor; font:400 38px/1.3 "Marcellus SC", serif; letter-spacing:.04em; }
 section:not(.hero) { padding:88px 24px; }
 
 /* about */
@@ -127,7 +127,7 @@ section.access { padding-bottom:48px; }
 .card__in { height:100%; border:1px solid var(--line); background:#fff; text-align:center; padding-bottom:24px; }
 .card__img { aspect-ratio:4/3; overflow:hidden; }
 .card__img img { width:100%; height:100%; object-fit:contain; }
-.pill { display:table; margin:20px auto 12px; padding:5px 26px; border:1px solid var(--line); border-radius:999px; font:400 16px/1.5 "Bodoni Moda", "Zen Kaku Gothic Antique", serif; }
+.pill { display:table; margin:20px auto 12px; padding:5px 26px; border:1px solid var(--line); border-radius:999px; font:400 16px/1.5 "Marcellus SC", "Zen Kaku Gothic Antique", serif; }
 .pill small { font-size:11px; }
 .card h3 { padding:0 16px; font:500 17px/1.8 "Noto Serif JP", serif; }
 .card__text { padding:8px 22px 0; font-size:13.5px; line-height:1.9; text-align:left; }

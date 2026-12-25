@@ -98,7 +98,6 @@ section:not(.hero) { padding:88px 24px; }
 .about p + p { margin-top:28px; }
 .walkers { position:absolute; left:0; right:0; top:0; height:0; z-index:2; color:var(--peng-line); --peng-body:var(--base); }
 .walkers .w { position:absolute; bottom:-6px; width:58px; height:94px; }
-.is-tappable { cursor:pointer; transform-origin:50% 100%; -webkit-tap-highlight-color:transparent; }
 .walkers .w1 { left:8%; }
 .walkers .w2 { left:calc(8% + 56px); width:52px; height:82px; }
 .walkers .w3 { right:9%; width:46px; height:72px; transform:scaleX(-1); }
@@ -199,6 +198,9 @@ section.info { padding-top:0; }
 .cal__week { font-size:11px; opacity:.75; }
 .cal__day { width:34px; height:34px; margin:0 auto; border:1.5px solid transparent; border-radius:50%; line-height:31px; }
 .cal__day.is-closed { opacity:.38; }
+.cal__day { position:relative; }
+.cal__day.is-past:not(.is-closed) { opacity:.5; }
+.cal__day.is-past::after { content:""; position:absolute; left:1px; right:1px; top:50%; margin-top:-.75px; border-top:1.5px solid var(--ink); transform:rotate(-45deg); }
 .cal__day.is-17, .cal__key .is-17 { border:1.5px solid var(--deep); }
 .cal__day.is-18, .cal__key .is-18 { border:1.5px solid var(--deep); background:var(--deep); color:var(--on-deep); }
 .cal__key { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 14px; margin:10px 0 0; padding:0; list-style:none; font-size:11px; }

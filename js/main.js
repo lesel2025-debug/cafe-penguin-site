@@ -65,16 +65,18 @@ fetch(matchMedia("(orientation: portrait)").matches ? video.dataset.sp : video.d
   .then((blob) => { video.muted = true; video.src = URL.createObjectURL(blob); video.load(); })
   .catch(() => {}); // 読み込めない時は1コマ目の静止画のまま
 
-// Aboutの左右の生クリーム柄
-const about = document.querySelector(".about");
+// AboutとFAQの左右の生クリーム柄
+const creamAreas = document.querySelectorAll(".about, .faq");
 const DRIFT = 280; // 大きくするとよく動く（単位はpx）
 document.querySelectorAll(".drift > div").forEach((col) => {
   col.innerHTML = '<svg viewBox="0 0 104 102"><use href="#cream"/></svg>'.repeat(18);
 });
 function drift() {
-  const r = about.getBoundingClientRect();
-  const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
-  about.style.setProperty("--drift", `${Math.round((1 - (1 - p) ** 2) * DRIFT)}px`); // だんだんゆっくりに
+  creamAreas.forEach((area) => {
+    const r = area.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+    area.style.setProperty("--drift", `${Math.round((1 - (1 - p) ** 2) * DRIFT)}px`); // だんだんゆっくりに
+  });
 }
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   addEventListener("scroll", drift, { passive: true });

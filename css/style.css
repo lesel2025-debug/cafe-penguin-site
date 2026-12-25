@@ -113,12 +113,8 @@ section:not(.hero) { padding:88px 24px; }
 .photos .photo:nth-child(even) { background:var(--season-bg); }
 @media (min-width:768px) { .photos .photo { width:300px; height:400px; } }
 
-/* marquee */
-.marquee { overflow:hidden; padding:0 0 48px; background:var(--base); color:var(--peng-line); --peng-body:var(--base); }
-section.access { padding-bottom:48px; }
-.marquee__track { display:flex; align-items:center; gap:30px; width:max-content; padding-right:30px; opacity:.6; animation:marquee 110s linear infinite; }
-.marquee__track > img { height:32px; width:auto; max-width:none; }
-.marquee__track > svg { width:20px; height:32px; flex:none; }
+/* お店の写真を流す動き */
+section.access { padding-bottom:64px; }
 @keyframes marquee { to { transform:translateX(-50%); } }
 
 /* menu */
@@ -231,7 +227,10 @@ section.info { padding-top:0; }
 @media (min-width:768px) { .map { max-width:860px; } } /* 行き方の写真（.route）と同じ幅 */
 .btn { display:inline-block; padding:10px 34px; border:1px solid var(--line); border-radius:999px; font-weight:500; text-decoration:none; transition:background .2s, color .2s; }
 .btn:hover { background:var(--ink); color:var(--base); }
-section.faq { padding:72px max(24px, calc(50% - 316px)) 88px; background:var(--info-bg); color:var(--info-ink); } /* Accessと色を分ける。中身の幅は632pxまで */
+section.faq { position:relative; overflow:clip; padding:72px max(46px, calc(50% - 316px)) 88px; background:var(--info-bg); color:var(--info-ink); } /* Accessと色を分ける。中身の幅は632pxまで */
+.faq > :not(.drift) { position:relative; } /* 左右の生クリーム柄より手前に */
+@media (max-width:767px) { .faq .drift--ol { left:-36px; } .faq .drift--or { right:-36px; } } /* 質問の文字にかからないように */
+@media (min-width:768px) { section.faq { padding-left:max(80px, calc(50% - 316px)); padding-right:max(80px, calc(50% - 316px)); } }
 details { border-bottom:1px solid var(--line); }
 summary { position:relative; padding:18px 36px 18px 0; color:var(--faq-q); font-weight:500; cursor:pointer; list-style:none; }
 summary::-webkit-details-marker { display:none; }
@@ -275,6 +274,6 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }
-  .marquee__track, .photos__track { animation:none; }
+  .photos__track { animation:none; }
   .hero__media { position:absolute; height:100%; }
 }

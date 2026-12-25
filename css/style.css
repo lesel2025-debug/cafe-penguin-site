@@ -127,7 +127,7 @@ section.access { padding-bottom:48px; }
 .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:24px; max-width:1120px; margin:0 auto; }
 .card__in { height:100%; border:1px solid var(--line); background:#fff; text-align:center; padding-bottom:24px; }
 .card__img { aspect-ratio:4/3; overflow:hidden; }
-.card__img img { width:100%; height:100%; object-fit:contain; }
+.card__img img { width:100%; height:100%; object-fit:cover; }
 .pill { display:table; margin:20px auto 12px; padding:5px 26px; border:1px solid var(--line); border-radius:999px; font:400 16px/1.5 "Marcellus SC", "Zen Kaku Gothic Antique", serif; }
 .pill small { font-size:11px; }
 .card h3 { padding:0 16px; font:500 17px/1.8 "Noto Serif JP", serif; }
@@ -141,9 +141,9 @@ section.access { padding-bottom:48px; }
 .season__lead { margin-bottom:40px; font:400 19px/1.8 "Noto Serif JP", serif; }
 .plates { display:grid; gap:28px; max-width:1120px; margin:0 auto; }
 @media (min-width:600px) { .plates { grid-template-columns:repeat(2, 1fr); max-width:720px; } }
-@media (min-width:1100px) { .plates { grid-template-columns:repeat(4, 1fr); max-width:1120px; } .plates .plate__in { padding-left:12px; padding-right:12px; } .plates .plate h3 { font-size:15px; letter-spacing:0; } }
-.plate__in { height:100%; background:#fff; color:var(--ink); padding:14px 20px 28px; }
-.plate img { width:100%; aspect-ratio:1; object-fit:cover; }
+@media (min-width:1100px) { .plates { grid-template-columns:repeat(4, 1fr); max-width:1120px; } .plates .plate__in { --px:12px; } .plates .plate h3 { font-size:15px; letter-spacing:0; } }
+.plate__in { --px:20px; --pt:14px; height:100%; background:#fff; color:var(--ink); padding:var(--pt) var(--px) 28px; }
+.plate img { max-width:none; width:calc(100% + var(--px) * 2); margin:calc(var(--pt) * -1) calc(var(--px) * -1) 0; aspect-ratio:1; object-fit:cover; } /* 写真はカードの端まで */
 .plate h3 { font:500 17px/1.8 "Noto Serif JP", serif; margin:8px 0; }
 .plate h3 small { font-size:13px; }
 .plate p { font-size:13.5px; line-height:1.9; text-align:left; }
@@ -167,7 +167,7 @@ section.access { padding-bottom:48px; }
   .season .season__head .title { margin-bottom:4px; }
   .season__head .season__lead { margin:0; }
   .plates { margin-top:12px; }
-  .plate__in { padding:10px 18px 18px; border:1px solid var(--line); }
+  .plate__in { --px:18px; --pt:10px; padding:var(--pt) var(--px) 18px; border:1px solid var(--line); }
   .plate h3 { margin:4px 0; font-size:15.5px; line-height:1.6; }
   .plate p { font-size:12.5px; line-height:1.75; }
   .plate .tag { margin-top:8px; }
@@ -175,7 +175,7 @@ section.access { padding-bottom:48px; }
   .stack.is-stack { gap:0; }
   .stack.is-stack > li { position:sticky; top:var(--stick); margin-bottom:28px; padding-top:calc(var(--i) * 10px); padding-bottom:calc((3 - var(--i)) * 10px); }
   .stack.is-stack > li > div { height:var(--card-h); transform-origin:50% 0; box-shadow:0 -6px 18px rgba(74,59,50,.1); }
-  .stack.is-stack .card__img, .stack.is-stack .plate img { aspect-ratio:auto; height:var(--img-h); object-fit:contain; } /* 絵の高さは js/main.js が画面に合わせて決める */
+  .stack.is-stack .card__img, .stack.is-stack .plate img { aspect-ratio:auto; height:var(--img-h); object-fit:cover; } /* 写真の高さは js/main.js が画面に合わせて決める */
   .stack.is-stack::after { content:""; height:12vh; }
 }
 

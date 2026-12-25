@@ -108,7 +108,6 @@ section:not(.hero) { padding:88px 24px; }
 .photos__track.is-moving { animation-play-state:running; }
 .photo { display:flex; align-items:center; justify-content:center; margin:0; background:var(--soft); color:var(--ink); font-size:12px; text-align:center; overflow:hidden; }
 .photo img { width:100%; height:100%; object-fit:cover; }
-.info__photo img { object-position:50% 48%; }
 .photos .photo { flex:none; width:210px; height:280px; }
 .photos .photo:nth-child(even) { background:var(--season-bg); }
 @media (min-width:768px) { .photos .photo { width:300px; height:400px; } }
@@ -178,9 +177,6 @@ section.access { padding-bottom:64px; }
 
 /* information / access / faq */
 .info { background:var(--info-bg); color:var(--info-ink); }
-section.info { padding-top:0; }
-.info__photo { height:300px; margin:0 -24px 72px; background:var(--season-bg); }
-@media (min-width:768px) { .info__photo { height:520px; } }
 .info dl { max-width:560px; margin:0 auto; }
 .info dl > div { display:grid; grid-template-columns:7.5em 1fr; gap:12px; padding:18px 0; border-bottom:1px solid color-mix(in srgb, currentColor 30%, transparent); }
 .info dt { font-weight:500; }
@@ -277,3 +273,18 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
   .photos__track { animation:none; }
   .hero__media { position:absolute; height:100%; }
 }
+
+/* Information：店内写真を背景に置いたまま、中身が上を流れる */
+section.info { position:relative; overflow:clip; padding:0 16px 120px; }
+.info__bg { position:absolute; inset:0; }
+.info__stick { position:sticky; top:0; height:100vh; height:100lvh; overflow:hidden; }
+.info__stick img { width:100%; height:calc(100% + 240px); object-fit:cover; will-change:transform; }
+.info__panel { position:relative; max-width:600px; margin:0 auto; padding:36px 18px 24px; border-radius:22px; background:color-mix(in srgb, var(--info-bg) 93%, transparent); }
+.info__panel--top { margin-top:55vh; }
+.info__panel + .info__panel { margin-top:220px; padding-top:8px; }
+.info__panel .cal { margin-bottom:0; }
+.info__panel dl > div:last-child { border-bottom:0; }
+/* Access：ペンギンの足跡がとことこ */
+.steps { position:relative; height:52px; max-width:860px; margin:28px auto -14px; color:var(--deep); }
+.steps svg { position:absolute; width:20px; height:22px; margin-left:-10px; opacity:0; scale:.5; transition:opacity .25s, scale .25s; }
+.steps svg.is-on { opacity:.5; scale:1; }

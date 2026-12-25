@@ -221,3 +221,37 @@ function showMonth(step) {
 calButtons.forEach((b) => b.addEventListener("click", () => showMonth(Number(b.dataset.step))));
 showMonth(0);
 cal.hidden = false;
+
+// 道順の上に、ペンギンの足跡がスクロールに合わせて増える
+const steps = document.querySelector(".steps");
+function layPrints() {
+  const n = Math.floor(steps.clientWidth / 32);
+  steps.innerHTML = Array.from({ length: n }, (_, i) =>
+    `<svg viewBox="0 0 40 44" style="left:${((i + 0.5) / n) * 100}%;top:${i % 2 ? 26 : 4}px;rotate:${i % 2 ? 86 : 58}deg"><use href="#foot"/></svg>`).join("");
+  walkPrints();
+}
+function walkPrints() {
+  const prints = steps.children;
+  const top = steps.getBoundingClientRect().top;
+  const p = still.matches ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.92 - top) / (innerHeight * 0.6)));
+  const on = Math.round(p * prints.length);
+  [...prints].forEach((el, i) => el.classList.toggle("is-on", i < on));
+}
+addEventListener("scroll", walkPrints, { passive: true });
+let stepsWidth = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== stepsWidth) { stepsWidth = innerWidth; layPrints(); } });
+layPrints();
+
+// Informationの背景写真は、スクロールに合わせてゆっくり上へ
+const infoSec = document.querySelector(".info");
+const infoPhoto = infoSec.querySelector(".info__stick img");
+function driftPhoto() {
+  const r = infoSec.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+  infoPhoto.style.translate = `0 ${Math.round(-240 * p)}px`;
+}
+if (!still.matches) {
+  addEventListener("scroll", driftPhoto, { passive: true });
+  addEventListener("resize", driftPhoto);
+  driftPhoto();
+}

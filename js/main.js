@@ -242,16 +242,17 @@ let stepsWidth = innerWidth;
 addEventListener("resize", () => { if (innerWidth !== stepsWidth) { stepsWidth = innerWidth; layPrints(); } });
 layPrints();
 
-// Informationの背景写真は、スクロールに合わせてゆっくり上へ
-const infoSec = document.querySelector(".info__view");
-const infoPhoto = infoSec.querySelector(".info__stick img");
-function driftPhoto() {
-  const r = infoSec.getBoundingClientRect();
+// Informationのお店の写真を、スクロールより少しゆっくり動かす
+const infoFig = document.querySelector(".info__photo");
+const infoImg = infoFig.querySelector("img");
+const SHIFT = 150; // 大きくするとよく動く（px）
+function parallax() {
+  const r = infoFig.getBoundingClientRect();
   const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
-  infoPhoto.style.translate = `0 ${Math.round(-240 * p)}px`;
+  infoImg.style.objectPosition = `50% calc(48% + ${Math.round((p - 0.5) * SHIFT)}px)`;
 }
 if (!still.matches) {
-  addEventListener("scroll", driftPhoto, { passive: true });
-  addEventListener("resize", driftPhoto);
-  driftPhoto();
+  addEventListener("scroll", parallax, { passive: true });
+  addEventListener("resize", parallax);
+  parallax();
 }

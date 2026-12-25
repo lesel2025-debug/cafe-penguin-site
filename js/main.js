@@ -141,7 +141,7 @@ function fit() {
     list.style.setProperty("--img-h", "0px");
     const text = Math.max(...items.map((li) => li.firstElementChild.offsetHeight));
     const picture = items[0].querySelector(".card__img, img");
-    const full = picture.clientWidth * (list.classList.contains("plates") ? 1 : 0.75); // 季節限定の絵は正方形、メニューは横長
+    const full = picture.clientWidth * (list.classList.contains("plates") ? 0.9 : 0.75); // 季節限定の写真は正方形より少し低め、メニューは横長
     const imgH = Math.floor(Math.min(full, innerHeight - top - 34 - text));
     if (imgH < 110) { // 画面に収まらない時は重ねない（下が読めなくなるため）
       list.classList.remove("is-stack");

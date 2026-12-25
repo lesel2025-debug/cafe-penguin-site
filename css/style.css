@@ -44,8 +44,8 @@ a { color:inherit; }
 .hero.has-video .hero__video { opacity:1; }
 .hero__video { filter:brightness(.86); }
 /* 動画の読み込み中は1コマ目を出しておく */
-.hero__media { background:url(../video/top.jpg) center / cover; }
-@media (orientation: portrait) { .hero__media { background-image:url(../video/top_sp.jpg); } }
+.hero__media { background:url(../video/top.jpg?v=20261225v) center / cover; }
+@media (orientation: portrait) { .hero__media { background-image:url(../video/top_sp.jpg?v=20261225v); } }
 /* 細かい黒ドット。--dot-size を大きくすると粗く、--dot を濃くすると見えにくくなる */
 .hero__dots { --dot-size:4px; --dot:rgba(0,0,0,.48); background-image:radial-gradient(circle, var(--dot) 1px, transparent 1.4px); background-size:var(--dot-size) var(--dot-size); }
 .hero__dots::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse 75% 26% at 50% 53%, rgba(0,0,0,.34), transparent 100%), rgba(0,0,0,.06); }

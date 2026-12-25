@@ -131,6 +131,7 @@ section.access { padding-bottom:48px; }
 .pill small { font-size:11px; }
 .card h3 { padding:0 16px; font:500 17px/1.8 "Noto Serif JP", serif; }
 .card__text { padding:8px 22px 0; font-size:13.5px; line-height:1.9; text-align:left; }
+.card__note { padding:8px 22px 0; font-size:12px; line-height:1.7; text-align:left; opacity:.85; }
 .price { margin-top:10px; font-size:19px; font-weight:500; }
 .price small { font-size:12px; font-weight:500; }
 

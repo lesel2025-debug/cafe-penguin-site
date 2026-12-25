@@ -244,6 +244,7 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 .footer img { width:180px; margin:0 auto 20px; }
 .footer__logo { display:block; width:180px; margin:0 auto; }
 .copy { font-size:12px; opacity:.8; }
+.copy a { display:inline-block; padding:8px 12px; color:inherit; text-decoration:none; }
 /* 英語の案内（footerの中、枠なし） */
 .footer__en { max-width:330px; margin:36px auto 32px; padding-top:32px; border-top:1px solid color-mix(in srgb, currentColor 40%, transparent); font-size:13px; line-height:1.75; text-align:left; scroll-margin-top:88px; }
 .footer__en h2 { margin:0 0 14px; font:400 22px/1.4 "Marcellus SC", serif; text-align:center; }

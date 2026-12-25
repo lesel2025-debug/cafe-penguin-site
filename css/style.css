@@ -275,14 +275,16 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 }
 
 /* Information：店内写真を背景に置いたまま、中身が上を流れる */
-section.info { position:relative; overflow:clip; padding:0 16px 120px; }
+section.info { padding:72px 0 0; }
+.info__view { position:relative; display:flow-root; overflow:clip; padding:0 16px 120px; }
 .info__bg { position:absolute; inset:0; }
 .info__stick { position:sticky; top:0; height:100vh; height:100lvh; overflow:hidden; }
 .info__stick img { width:100%; height:calc(100% + 240px); object-fit:cover; will-change:transform; }
 .info__panel { position:relative; max-width:600px; margin:0 auto; padding:36px 18px 24px; border-radius:22px; background:color-mix(in srgb, var(--info-bg) 93%, transparent); }
-.info__panel--top { margin-top:55vh; }
+.info__panel--top { margin-top:28vh; padding-top:8px; }
 .info__panel + .info__panel { margin-top:220px; padding-top:8px; }
-.info__panel .cal { margin-bottom:0; }
+.info__panel .cal { margin-top:44px; margin-bottom:0; }
+@media (max-width:767px) { .info__stick img { margin-top:-200px; height:calc(100% + 440px); } } /* スマホは窓と椅子が見える高さに */
 .info__panel dl > div:last-child { border-bottom:0; }
 /* Access：ペンギンの足跡がとことこ */
 .steps { position:relative; height:52px; max-width:860px; margin:28px auto -14px; color:var(--deep); }

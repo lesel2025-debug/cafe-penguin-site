@@ -243,7 +243,7 @@ addEventListener("resize", () => { if (innerWidth !== stepsWidth) { stepsWidth =
 layPrints();
 
 // Informationの背景写真は、スクロールに合わせてゆっくり上へ
-const infoSec = document.querySelector(".info");
+const infoSec = document.querySelector(".info__view");
 const infoPhoto = infoSec.querySelector(".info__stick img");
 function driftPhoto() {
   const r = infoSec.getBoundingClientRect();

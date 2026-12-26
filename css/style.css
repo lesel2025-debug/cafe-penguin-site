@@ -251,7 +251,8 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 .footer__en > p { margin:0 0 20px; text-align:center; }
 .footer__en dl div { display:grid; grid-template-columns:6.6em 1fr; gap:10px; margin-top:10px; }
 .footer__en dt { font-weight:700; }
-.footer__en .en__addr { display:block; margin-top:6px; }
+.footer__en .en__addr { display:block; width:fit-content; margin-top:6px; }
+.footer__en a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
 /* PCは横幅を使って2列にする */
 @media (min-width:768px) {
   .footer__en { max-width:860px; }

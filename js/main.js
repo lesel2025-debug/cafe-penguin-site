@@ -256,3 +256,17 @@ if (!still.matches) {
   addEventListener("resize", parallax);
   parallax();
 }
+
+// 道順：いま見ている写真の番号を光らせる。番号を押すとその写真へ
+const route = document.querySelector(".route");
+const stepBtns = [...document.querySelectorAll(".stepnav button")];
+const stepLeft = (i) => route.children[i].offsetLeft - route.children[0].offsetLeft;
+function markStep() {
+  const x = route.scrollLeft;
+  let now = 0;
+  if (x >= route.scrollWidth - route.clientWidth - 4 && x > 0) now = stepBtns.length - 1;
+  else stepBtns.forEach((_, i) => { if (Math.abs(stepLeft(i) - x) < Math.abs(stepLeft(now) - x)) now = i; });
+  stepBtns.forEach((b, i) => { b.classList.toggle("is-on", i === now); b.setAttribute("aria-current", i === now ? "step" : "false"); });
+}
+route.addEventListener("scroll", markStep, { passive: true });
+stepBtns.forEach((b, i) => b.addEventListener("click", () => route.scrollTo({ left: stepLeft(i), behavior: still.matches ? "auto" : "smooth" })));

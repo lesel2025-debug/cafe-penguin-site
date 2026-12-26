@@ -282,3 +282,14 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 .steps { position:relative; height:52px; max-width:860px; margin:28px auto -14px; color:var(--deep); }
 .steps svg { position:absolute; width:20px; height:22px; margin-left:-10px; opacity:0; scale:.5; transition:opacity .25s, scale .25s; }
 .steps svg.is-on { opacity:.5; scale:1; }
+
+/* 道順は3つ、の目印（スマホだけ） */
+.stepnav { display:flex; max-width:340px; margin:30px auto 0; }
+.stepnav button { flex:1; position:relative; padding:0; border:0; background:none; color:inherit; font:inherit; font-size:12px; line-height:1.6; cursor:pointer; }
+.stepnav b { position:relative; z-index:1; display:block; width:30px; height:30px; margin:0 auto 6px; border:1px solid var(--line); border-radius:50%; background:var(--base); font-weight:500; line-height:28px; }
+.stepnav button + button::before { content:""; position:absolute; top:15px; right:calc(50% + 21px); width:calc(100% - 42px); border-top:2px dotted var(--line); }
+.stepnav .is-on b { background:var(--deep); border-color:var(--deep); color:#fff; }
+.stepnav + .route { margin-top:18px; scrollbar-width:none; }
+.stepnav + .route::-webkit-scrollbar { display:none; }
+@media (min-width:768px) { .stepnav { display:none; } .stepnav + .route { margin-top:40px; } }
+@media (max-width:767px) { .stepnav + .route p::before { content:none; } } /* 番号は上の目印にまとめる */

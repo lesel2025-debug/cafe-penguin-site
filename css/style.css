@@ -94,7 +94,8 @@ section:not(.hero) { padding:88px 24px; }
   .drift--ir > div { transform:translateY(var(--drift, 0px)); }
 }
 
-.about .lead { margin-bottom:36px; font:400 clamp(21px, 3.6vw, 32px)/2 "Noto Serif JP", serif; letter-spacing:.1em; }
+.about .lead { margin-bottom:36px; font:600 clamp(21px, 3.6vw, 32px)/2 "Noto Serif JP", serif; letter-spacing:.1em; }
+@media (min-width:768px) { .about .lead { font-weight:400; } }
 .about p + p { margin-top:28px; }
 .walkers { position:absolute; left:0; right:0; top:0; height:0; z-index:2; color:var(--peng-line); --peng-body:var(--base); }
 .walkers .w { position:absolute; bottom:-6px; width:58px; height:94px; }

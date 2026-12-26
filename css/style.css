@@ -193,7 +193,9 @@ section.info { padding-top:0; }
 .cal__nav { width:44px; height:44px; padding:0; border:0; background:none; color:inherit; font-size:26px; cursor:pointer; }
 .cal__nav:disabled { opacity:.2; cursor:default; }
 .cal__grid { display:grid; grid-template-columns:repeat(7,1fr); row-gap:4px; margin-top:6px; }
-.cal__week { font-size:11px; opacity:.75; }
+.cal__week { font:400 14px/1.6 "Marcellus SC", serif; }
+.cal__week.is-sat { color:#34496b; }
+.cal__week.is-sun { color:#b0605a; }
 .cal__day { width:34px; height:34px; margin:0 auto; border:1.5px solid transparent; border-radius:50%; line-height:31px; }
 .cal__day.is-closed { opacity:.38; }
 .cal__day { position:relative; }

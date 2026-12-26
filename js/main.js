@@ -205,7 +205,7 @@ function showMonth(step) {
   const y = first.getFullYear();
   const m = first.getMonth();
   const today = key(now);
-  const cells = [...WEEK.slice(1), WEEK[0]].map((w) => calCell(w, "cal__week")); // 月曜始まり（Instagramのカレンダーと同じ）
+  const cells = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((w) => calCell(w, `cal__week is-${w.toLowerCase()}`)); // 月曜始まり（Instagramのカレンダーと同じ）
   for (let i = 0; i < (first.getDay() + 6) % 7; i++) cells.push(calCell("", ""));
   for (let day = 1; day <= new Date(y, m + 1, 0).getDate(); day++) {
     const d = new Date(y, m, day);

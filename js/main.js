@@ -233,7 +233,7 @@ function layPrints() {
 function walkPrints() {
   const prints = steps.children;
   const top = steps.getBoundingClientRect().top;
-  const p = still.matches ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.92 - top) / (innerHeight * 0.6)));
+  const p = still.matches ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.92 - top) / (innerHeight * 0.8)));
   const on = Math.round(p * prints.length);
   [...prints].forEach((el, i) => el.classList.toggle("is-on", i < on));
 }

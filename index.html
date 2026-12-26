@@ -336,7 +336,34 @@
 </footer>
 
 <script src="js/main.js?v=20261226f"></script>
-<!-- アクセス解析（Cloudflare Web Analytics・Cookieなし） -->
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0d30512529554117bc48028b0efc85de"}'></script>
+<!-- アクセス解析（Cloudflare Web Analytics・Cookieなし）。
+     お店の端末は https://cafe-penguin.com/?owner=on を一度開くと数えない。?owner=off で元に戻る。 -->
+<script>
+(() => {
+  const mode = new URLSearchParams(location.search).get("owner");
+  let skip = false;
+  try {
+    if (mode === "on") localStorage.setItem("no-count", "1");
+    if (mode === "off") localStorage.removeItem("no-count");
+    skip = localStorage.getItem("no-count") === "1";
+  } catch {}
+  if (mode === "on" || mode === "off") {
+    const note = document.createElement("p");
+    note.setAttribute("role", "status");
+    note.textContent = skip ? "この端末は、アクセス数に数えない設定になりました（タップで閉じる）"
+      : mode === "off" ? "この端末も、アクセス数に数える設定に戻りました（タップで閉じる）"
+      : "設定を保存できませんでした。プライベートモードを外して開いてください（タップで閉じる）";
+    note.style.cssText = "position:fixed;left:16px;right:16px;bottom:24px;z-index:99;max-width:420px;margin:0 auto;padding:16px;border-radius:14px;background:#4a3b32;color:#fffaf2;font-size:14px;line-height:1.7;text-align:center";
+    note.addEventListener("click", () => note.remove());
+    document.body.append(note);
+  }
+  if (skip) return;
+  const beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.setAttribute("data-cf-beacon", '{"token": "0d30512529554117bc48028b0efc85de"}');
+  document.body.append(beacon);
+})();
+</script>
 </body>
 </html>

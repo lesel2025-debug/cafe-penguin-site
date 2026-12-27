@@ -229,7 +229,7 @@ const narrow = matchMedia("(max-width: 767px)");
 function layPrints() {
   const n = Math.floor(steps.clientWidth / 32);
   steps.innerHTML = Array.from({ length: n }, (_, i) =>
-    `<svg viewBox="0 0 40 44" style="left:${((i + 0.5) / n) * 100}%;top:${i % 2 ? 26 : 4}px;rotate:${i % 2 ? 86 : 58}deg"><use href="#foot"/></svg>`).join("");
+    `<i style="left:${((i + 0.5) / n) * 100}%;top:${i % 2 ? 26 : 4}px;rotate:${i % 2 ? 86 : 58}deg"></i>`).join("");
   walkPrints();
 }
 // 横スクロールの進み具合：1枚目で1/3、2枚目で2/3、最後で全部

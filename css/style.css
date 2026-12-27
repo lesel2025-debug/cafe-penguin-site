@@ -50,7 +50,7 @@ a { color:inherit; }
 .hero__dots { --dot-size:4px; --dot:rgba(0,0,0,.48); background-image:radial-gradient(circle, var(--dot) 1px, transparent 1.4px); background-size:var(--dot-size) var(--dot-size); }
 .hero__dots::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse 75% 26% at 50% 53%, rgba(0,0,0,.34), transparent 100%), rgba(0,0,0,.06); }
 .hero__body { position:relative; z-index:1; padding:0 24px; }
-.hero__logo { width:min(72vw, 420px); margin:0 auto; }
+.hero__logo { width:336px; margin:0 auto; }
 .hero__catch { margin-top:26px; font:600 clamp(21px, 2.9vw, 32px)/1.9 "Noto Serif JP", serif; letter-spacing:.2em; text-shadow:0 0 2px rgba(0,0,0,.5), 0 1px 12px rgba(0,0,0,.6); }
 /* パソコン幅では細め（スマホは太め） */
 @media (min-width:768px) { .hero__catch { font-weight:400; } }
@@ -284,7 +284,7 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 @media (max-width:640px) {
   .sp { display:inline; }
   .about p, .access p, .access__info { font-size:14px; }
-  .hero__logo { width:64.8vw; }
+  .hero__logo { width:180px; } /* スマホはfooterのロゴと同じ大きさ */
 }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }

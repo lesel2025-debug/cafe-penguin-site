@@ -48,14 +48,19 @@ a { color:inherit; }
 @media (orientation: portrait) { .hero__media { background-image:url(../video/top_sp.jpg?v=20261225v); } }
 /* 細かい黒ドット。--dot-size を大きくすると粗く、--dot を濃くすると見えにくくなる */
 .hero__dots { --dot-size:4px; --dot:rgba(0,0,0,.48); background-image:radial-gradient(circle, var(--dot) 1px, transparent 1.4px); background-size:var(--dot-size) var(--dot-size); }
-.hero__dots::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse 75% 26% at 50% 53%, rgba(0,0,0,.34), transparent 100%), rgba(0,0,0,.06); }
+.hero__dots::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse 75% 26% at 50% 45%, rgba(0,0,0,.34), transparent 100%), rgba(0,0,0,.06); }
 .hero__body { position:relative; z-index:1; padding:0 24px; }
-.hero__logo { width:336px; margin:0 auto; }
-.hero__catch { margin-top:26px; font:600 clamp(21px, 2.9vw, 32px)/1.9 "Noto Serif JP", serif; letter-spacing:.2em; text-shadow:0 0 2px rgba(0,0,0,.5), 0 1px 12px rgba(0,0,0,.6); }
+/* ロゴの「CaFe」の文字が画面の真ん中に来る位置に置く（画像763×358の中で、CaFeの中心は右に16.5・上に103.5）。
+   --gap はキャッチ→ロゴ→営業時間の見た目の間隔。画像の余白も計算に入れている */
+.hero { --logo-w:370px; --gap:80px; --catch-ink:16px; --drop:20px; } /* --drop は営業時間だけ少し下げる量 */
+@media (max-height:640px) { .hero { --logo-w:300px; --gap:56px; --drop:8px; } }
+.hero__logo { width:var(--logo-w); margin:0 auto; translate:calc(var(--logo-w) * -16.5 / 763) calc(var(--logo-w) * 103.5 / 763); }
+/* ロゴを画面の中央に置き、キャッチはその上に乗せる（HTMLの順番は店名が先のまま） */
+.hero__catch { position:absolute; left:50%; bottom:100%; translate:-50% 0; width:max-content; max-width:calc(100vw - 32px); margin:0 0 calc(var(--gap) - var(--catch-ink) - var(--logo-w) * 136.5 / 763); font:600 clamp(21px, 2.9vw, 32px)/1.9 "Noto Serif JP", serif; letter-spacing:.2em; text-shadow:0 0 2px rgba(0,0,0,.5), 0 1px 12px rgba(0,0,0,.6); }
 /* パソコン幅では細め（スマホは太め） */
 @media (min-width:768px) { .hero__catch { font-weight:400; } }
 .hero__logo img { filter:drop-shadow(0 1px 8px rgba(0,0,0,.35)); }
-.hero__status { position:absolute; z-index:1; left:50%; bottom:124px; transform:translateX(-50%); width:max-content; max-width:92vw; padding:8px 24px; border-radius:28px; background:rgba(255,255,255,.94); color:var(--ink); font-size:clamp(15px, 4vw, 19px); font-weight:500; line-height:1.6; text-align:center; white-space:pre-line; }
+.hero__status { position:absolute; z-index:1; left:50%; top:calc(50% + var(--logo-w) * 271.5 / 763 + var(--gap) + var(--drop)); transform:translateX(-50%); width:max-content; max-width:92vw; padding:8px 24px; border-radius:28px; background:rgba(255,255,255,.72); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); color:var(--ink); font-size:clamp(15px, 4vw, 19px); font-weight:500; line-height:1.6; text-align:center; white-space:pre-line; }
 .hero__status .num { font-size:1.18em; line-height:1; }
 @media (min-width:768px) { .hero__status { font-size:15px; } } /* パソコンでは本文と同じ大きさ */
 
@@ -287,8 +292,9 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 @media (max-width:640px) {
   .sp { display:inline; }
   .about p, .access p, .access__info { font-size:14px; }
-  .hero__logo { width:180px; } /* スマホはfooterのロゴと同じ大きさ */
+  .hero { --logo-w:198px; --gap:64px; --catch-ink:10px; --drop:16px; } /* スマホのロゴはfooterより1割大きく */
 }
+@media (max-width:640px) and (max-height:640px) { .hero { --gap:48px; --drop:4px; } } /* 背の低いスマホは間隔を詰める */
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }
   .photos__track { animation:none; }

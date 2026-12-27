@@ -299,3 +299,4 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 .stepnav + .route::-webkit-scrollbar { display:none; }
 @media (min-width:768px) { .stepnav { display:none; } .stepnav + .route { margin-top:40px; } }
 @media (max-width:767px) { .stepnav + .route p::before { content:none; } } /* 番号は上の目印にまとめる */
+.faq summary { word-break:keep-all; overflow-wrap:anywhere; } /* 質問は <wbr> の所で折り返す */

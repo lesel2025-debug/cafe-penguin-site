@@ -305,5 +305,4 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 .flavors h3 { margin:0 0 12px; font:500 17px/1.8 "Noto Serif JP", serif; }
 .flavors ul { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0; padding:0; }
 .flavors li { padding:3px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; font-size:12.5px; line-height:1.8; }
-.flavors li small { font-size:10.5px; }
 .flavors p { margin:12px 0 0; font-size:13px; }

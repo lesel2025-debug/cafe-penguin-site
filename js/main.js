@@ -288,3 +288,17 @@ function markStep() {
 }
 route.addEventListener("scroll", markStep, { passive: true });
 stepBtns.forEach((b, i) => b.addEventListener("click", () => route.scrollTo({ left: stepLeft(i), behavior: still.matches ? "auto" : "smooth" })));
+
+// 定番スコーン：画面に入ったら、水彩がにじむように一度だけ現れる
+const flavors = document.querySelector(".flavors__list");
+if (flavors && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  flavors.classList.add("is-wait");
+  const seen = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    flavors.classList.add("is-bleed");
+    seen.disconnect();
+    // 終わったら仕掛けを外して、普通の表示に戻す
+    setTimeout(() => flavors.classList.remove("is-wait", "is-bleed"), 4400);
+  }, { threshold: 0.4 });
+  seen.observe(flavors);
+}

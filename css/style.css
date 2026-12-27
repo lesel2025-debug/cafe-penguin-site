@@ -306,6 +306,21 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 .flavors__list { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:22px 12px; list-style:none; margin:0; padding:0; }
 .flavor { display:flex; flex-direction:column; align-items:center; font-size:11.5px; line-height:1.6; letter-spacing:.02em; }
 .flavor__dish { width:100%; max-width:76px; height:auto; margin-bottom:6px; mix-blend-mode:multiply; }
-@media (min-width:700px) { .flavors { max-width:780px; margin-top:88px; } .flavors__list { grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px 4px; } .flavor__dish { max-width:104px; } }
+/* 定番スコーン：水彩がにじむように現れて、味の色がうっすら残る */
+.flavors__list li { position:relative; }
+.flavors__list li::before { content:""; position:absolute; top:-15px; left:50%; width:112px; height:108px; margin-left:-56px; background:var(--c); opacity:.2; -webkit-mask:url(../img/bleed.png) center/108% 108% no-repeat; mask:url(../img/bleed.png) center/108% 108% no-repeat; }
+.flavors__list li:nth-child(1) { --c:#efc978; } .flavors__list li:nth-child(2) { --c:#d9974c; --d:.28s; } .flavors__list li:nth-child(3) { --c:#dcae6c; --d:.56s; }
+.flavors__list li:nth-child(4) { --c:#a8735c; --d:.84s; } .flavors__list li:nth-child(5) { --c:#9db264; --d:1.12s; } .flavors__list li:nth-child(6) { --c:#e29a82; --d:1.4s; }
+.flavor__dish, .flavor span { position:relative; }
+.flavors__list.is-wait li::before { opacity:0; }
+.flavors__list.is-wait span { opacity:0; }
+.flavors__list.is-wait .flavor__dish { -webkit-mask:url(../img/bleed.png) center/0% 0% no-repeat; mask:url(../img/bleed.png) center/0% 0% no-repeat; }
+.flavors__list.is-wait.is-bleed li::before { animation:flavor-wash 2.6s cubic-bezier(.2,.6,.3,1) var(--d,0s) forwards; }
+.flavors__list.is-wait.is-bleed .flavor__dish { animation:flavor-bleed 2.2s cubic-bezier(.3,.55,.35,1) var(--d,0s) forwards; }
+.flavors__list.is-wait.is-bleed span { animation:flavor-name .9s ease calc(var(--d,0s) + 1s) forwards; }
+@keyframes flavor-bleed { 0% { -webkit-mask-size:0% 0%; mask-size:0% 0%; filter:blur(2px) saturate(1.8); } 60% { filter:blur(1.5px) saturate(1.25); } 100% { -webkit-mask-size:360% 360%; mask-size:360% 360%; filter:none; } }
+@keyframes flavor-wash { 0% { opacity:.75; -webkit-mask-size:8% 8%; mask-size:8% 8%; } 45% { opacity:.5; } 100% { opacity:.2; -webkit-mask-size:108% 108%; mask-size:108% 108%; } }
+@keyframes flavor-name { to { opacity:1; } }
+@media (min-width:700px) { .flavors { max-width:780px; margin-top:88px; } .flavors__list { grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px 4px; } .flavor__dish { max-width:104px; } .flavors__list li::before { top:-12px; width:140px; height:134px; margin-left:-70px; } }
 .flavors__price { margin:18px 0 0; font-size:13px; }
 @media (max-width:359px) { .flavors__price { font-size:11.5px; } }

@@ -142,7 +142,10 @@ section.access { padding-bottom:64px; }
 /* season */
 .season { background:var(--season-bg); text-align:center; }
 .season .title { margin-bottom:12px; }
-.season__lead { margin-bottom:40px; font:400 19px/1.8 "Noto Serif JP", serif; }
+.season__lead { margin-bottom:0; font:400 19px/1.8 "Noto Serif JP", serif; }
+/* 更新日。季節限定メニューを差し替えたら日付も直す */
+.season__date { display:flex; justify-content:center; align-items:center; gap:10px; margin:2px 0 36px; font:400 12px/1.6 "Marcellus SC", serif; letter-spacing:.1em; opacity:.8; }
+.season__date::before, .season__date::after { content:""; width:22px; height:1px; background:currentColor; opacity:.45; }
 .plates { display:grid; gap:28px; max-width:1120px; margin:0 auto; }
 @media (min-width:600px) { .plates { grid-template-columns:repeat(2, 1fr); max-width:720px; } }
 @media (min-width:1100px) { .plates { grid-template-columns:repeat(4, 1fr); max-width:1120px; } .plates .plate__in { --px:12px; } .plates .plate h3 { margin-left:-6px; margin-right:-6px; letter-spacing:0; } }
@@ -171,6 +174,7 @@ section.access { padding-bottom:64px; }
   .header.is-scrolled.is-clear:not(.is-open) { background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; } /* 見出しがヘッダーの段に入る間は帯を消す */
   .season .season__head .title { margin-bottom:4px; }
   .season__head .season__lead { margin:0; }
+  .season__head .season__date { margin:0; font-size:11px; }
   .plates { margin-top:12px; }
   .plate__in { --px:18px; --pt:10px; padding:var(--pt) var(--px) 18px; border:1px solid var(--line); }
   .plate h3 { margin:16px 0 4px; line-height:1.6; }

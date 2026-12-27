@@ -222,21 +222,40 @@ calButtons.forEach((b) => b.addEventListener("click", () => showMonth(Number(b.d
 showMonth(0);
 cal.hidden = false;
 
-// 道順の上に、ペンギンの足跡がスクロールに合わせて増える
+// 道順の上に、ペンギンの足跡が増える。スマホは写真の横スクロールに、PCは画面の縦スクロールに合わせる
 const steps = document.querySelector(".steps");
+const route = document.querySelector(".route");
+const narrow = matchMedia("(max-width: 767px)");
 function layPrints() {
   const n = Math.floor(steps.clientWidth / 32);
   steps.innerHTML = Array.from({ length: n }, (_, i) =>
     `<svg viewBox="0 0 40 44" style="left:${((i + 0.5) / n) * 100}%;top:${i % 2 ? 26 : 4}px;rotate:${i % 2 ? 86 : 58}deg"><use href="#foot"/></svg>`).join("");
   walkPrints();
 }
-function walkPrints() {
-  const prints = steps.children;
-  const top = steps.getBoundingClientRect().top;
-  const p = still.matches ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.92 - top) / (innerHeight * 0.8)));
-  const on = Math.round(p * prints.length);
-  [...prints].forEach((el, i) => el.classList.toggle("is-on", i < on));
+// 横スクロールの進み具合：1枚目で1/3、2枚目で2/3、最後で全部
+function swiped() {
+  const max = route.scrollWidth - route.clientWidth;
+  if (max <= 0) return 1;
+  const x = Math.min(max, Math.max(0, route.scrollLeft));
+  const second = Math.min(max - 1, route.children[1].offsetLeft - route.children[0].offsetLeft);
+  return (x <= second ? 1 + x / second : 2 + (x - second) / (max - second)) / 3;
 }
+function walkPrints() {
+  const prints = [...steps.children];
+  const top = steps.getBoundingClientRect().top;
+  let p;
+  if (still.matches) p = 1;
+  else if (narrow.matches) p = top < innerHeight * 0.85 ? swiped() : 0;
+  else p = Math.min(1, Math.max(0, (innerHeight * 0.92 - top) / (innerHeight * 0.8)));
+  const on = Math.round(p * prints.length);
+  const shown = prints.filter((el) => el.classList.contains("is-on")).length;
+  prints.forEach((el, i) => {
+    if (el.classList.contains("is-on") === i < on) return;
+    el.style.transitionDelay = i < on ? `${(i - shown) * 0.14}s` : "0s"; // まとめて増える時も一歩ずつ
+    el.classList.toggle("is-on", i < on);
+  });
+}
+route.addEventListener("scroll", walkPrints, { passive: true });
 addEventListener("scroll", walkPrints, { passive: true });
 let stepsWidth = innerWidth;
 addEventListener("resize", () => { if (innerWidth !== stepsWidth) { stepsWidth = innerWidth; layPrints(); } });
@@ -258,7 +277,6 @@ if (!still.matches) {
 }
 
 // 道順：いま見ている写真の番号を光らせる。番号を押すとその写真へ
-const route = document.querySelector(".route");
 const stepBtns = [...document.querySelectorAll(".stepnav button")];
 const stepLeft = (i) => route.children[i].offsetLeft - route.children[0].offsetLeft;
 function markStep() {

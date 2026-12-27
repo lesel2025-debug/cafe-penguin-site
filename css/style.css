@@ -305,7 +305,7 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 .flavors h3 { margin:0 0 16px; font:500 18px/1.8 "Noto Serif JP", serif; }
 .flavors__list { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:22px 12px; list-style:none; margin:0; padding:0; }
 .flavor { display:flex; flex-direction:column; align-items:center; font-size:11.5px; line-height:1.6; letter-spacing:.02em; }
-.flavor__dish { width:100%; max-width:140px; height:auto; margin-bottom:4px; mix-blend-mode:multiply; }
-@media (min-width:700px) { .flavors { max-width:620px; } .flavors__list { gap:32px 36px; } .flavor__dish { max-width:170px; } }
+.flavor__dish { width:100%; max-width:116px; height:auto; margin-bottom:4px; mix-blend-mode:multiply; }
+@media (min-width:700px) { .flavors { max-width:620px; } .flavors__list { gap:32px 36px; } .flavor__dish { max-width:140px; } }
 .flavors__price { margin:18px 0 0; font-size:13px; }
 @media (max-width:359px) { .flavors__price { font-size:11.5px; } }

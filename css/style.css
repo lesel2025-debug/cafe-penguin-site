@@ -66,23 +66,28 @@ section:not(.hero) { padding:88px 24px; }
 .about > :not(.drift, .walkers) { position:relative; }
 /* 生クリームの柄。スクロールに合わせて列ごとに上下へずれる（量は js/main.js の DRIFT）
    スマホ：左右1列ずつ（左は上へ、右は下へ）。PC：左右2列ずつで、隣の列は逆向き */
-.drift { position:absolute; top:0; bottom:0; width:76px; overflow:hidden; color:var(--line); opacity:.7; pointer-events:none; }
+.drift { position:absolute; top:0; bottom:0; width:76px; overflow:hidden; color:var(--line); pointer-events:none; }
 .drift--ol { left:-28px; }
 .drift--or { right:-28px; }
 .drift--il, .drift--ir { display:none; }
 .drift > div { display:flex; flex-direction:column; align-items:flex-start; margin-top:-340px; transform:translateY(calc(var(--drift, 0px) * -1)); will-change:transform; }
 .drift--or > div { align-items:flex-end; transform:translateY(var(--drift, 0px)); }
-.drift svg { width:64px; height:auto; aspect-ratio:104 / 102; flex:none; margin-bottom:116px; }
-.drift svg:nth-child(even) { transform:translateX(12px); }
-.drift--or svg { transform:scaleX(-1); }
-.drift--or svg:nth-child(even) { transform:translateX(-12px) scaleX(-1); }
+.drift i { width:64px; height:auto; aspect-ratio:104 / 102; flex:none; margin-bottom:116px; }
+/* 生クリーム：細い水彩の線（濃淡は img/cream-*.png、色は季節の配色） */
+.drift i { display:block; background:var(--deep); -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
+.drift i:nth-child(3n+1) { -webkit-mask-image:url(../img/cream-1.png); mask-image:url(../img/cream-1.png); }
+.drift i:nth-child(3n+2) { -webkit-mask-image:url(../img/cream-2.png); mask-image:url(../img/cream-2.png); }
+.drift i:nth-child(3n+3) { -webkit-mask-image:url(../img/cream-3.png); mask-image:url(../img/cream-3.png); }
+.drift i:nth-child(even) { transform:translateX(12px); }
+.drift--or i { transform:scaleX(-1); }
+.drift--or i:nth-child(even) { transform:translateX(-12px) scaleX(-1); }
 @media (min-width:768px) {
   .drift { --size:clamp(72px, 7.3vw, 112px); width:var(--size); }
   .drift--ol { left:-8px; }
   .drift--or { right:-8px; }
-  .drift svg { width:var(--size); margin-bottom:calc(var(--size) * 1.35); }
-  .drift svg:nth-child(even) { transform:none; }
-  .drift--or svg, .drift--ir svg { transform:scaleX(-1); }
+  .drift i { width:var(--size); margin-bottom:calc(var(--size) * 1.35); }
+  .drift i:nth-child(even) { transform:none; }
+  .drift--or i, .drift--ir i { transform:scaleX(-1); }
   .drift--ol > div { transform:translateY(var(--drift, 0px)); }
   .drift--or > div { transform:translateY(calc(var(--drift, 0px) * -1)); }
 }
@@ -190,7 +195,6 @@ section.info { padding-top:0; }
 /* 営業カレンダー（中身は js/main.js。丸の塗り＝18時まで、輪＝17時まで） */
 .cal { position:relative; max-width:360px; margin:52px auto 24px; padding:12px 10px 14px; background:var(--base); color:var(--ink); border:1px solid var(--line); border-radius:18px; text-align:center; }
 .cal[hidden] { display:none; }
-.cal__peng { position:absolute; right:24px; top:-42px; width:38px; height:46px; color:var(--peng-line); }
 .cal__head { display:flex; align-items:center; justify-content:space-between; }
 .cal__month { margin:0; font:400 28px/1.4 "Marcellus SC", serif; }
 .cal__nav { width:44px; height:44px; padding:0; border:0; background:none; color:inherit; font-size:26px; cursor:pointer; }

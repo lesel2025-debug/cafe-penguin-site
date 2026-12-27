@@ -69,7 +69,7 @@ fetch(matchMedia("(orientation: portrait)").matches ? video.dataset.sp : video.d
 const creamAreas = document.querySelectorAll(".about, .faq");
 const DRIFT = 280; // 大きくするとよく動く（単位はpx）
 document.querySelectorAll(".drift > div").forEach((col) => {
-  col.innerHTML = '<svg viewBox="0 0 104 102"><use href="#cream"/></svg>'.repeat(18);
+  col.innerHTML = '<i></i>'.repeat(18);
 });
 function drift() {
   creamAreas.forEach((area) => {

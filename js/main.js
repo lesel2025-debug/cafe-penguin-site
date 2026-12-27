@@ -288,3 +288,25 @@ function markStep() {
 }
 route.addEventListener("scroll", markStep, { passive: true });
 stepBtns.forEach((b, i) => b.addEventListener("click", () => route.scrollTo({ left: stepLeft(i), behavior: still.matches ? "auto" : "smooth" })));
+
+// 定番の生スコーン：お皿かペンギンのボタンを押すと、その味のひとことを出す
+const flavorBtns = [...document.querySelectorAll(".flavor")];
+const flavorSay = document.querySelector(".flavors__say");
+let flavorNow = -1;
+function pickFlavor(i) {
+  flavorNow = i;
+  flavorBtns.forEach((b) => b.classList.remove("is-on"));
+  void flavorSay.offsetWidth; // 同じお皿を続けて押しても跳ねるように
+  flavorBtns[i].classList.add("is-on");
+  const name = document.createElement("b");
+  name.textContent = flavorBtns[i].querySelector("span").textContent;
+  const [first, second] = flavorBtns[i].dataset.say.split("|");
+  flavorSay.replaceChildren(name, first, document.createElement("br"), second);
+}
+flavorBtns.forEach((b, i) => b.addEventListener("click", () => pickFlavor(i)));
+document.querySelector(".flavors__btn").addEventListener("click", () => {
+  let i;
+  do { i = Math.floor(Math.random() * flavorBtns.length); } while (i === flavorNow);
+  pickFlavor(i);
+});
+document.querySelector(".flavors__ask").hidden = false;

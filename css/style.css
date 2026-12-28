@@ -288,6 +288,8 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 .nav .insta-link { display:block; width:max-content; margin:0 auto; padding:12px 24px; }
 .season__more + .insta-link { margin-top:8px; }
 .menu__more { text-align:center; }
+.more__lead { margin:40px 0 0; font:500 20px/1.8 "Noto Serif JP", serif; }
+.menu__more .season__more { margin-top:12px; }
 
 @media (max-width:640px) {
   .sp { display:inline; }

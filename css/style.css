@@ -351,4 +351,5 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 @keyframes flavor-name { to { opacity:1; } }
 @media (min-width:700px) { .flavors { max-width:780px; margin-top:88px; } .flavors__list { grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px 4px; } .flavor__dish { max-width:104px; } .flavors__list li::before { top:-12px; width:140px; height:134px; margin-left:-70px; } }
 .flavors__price { margin:18px 0 0; font-size:13px; }
+.flavors__yen { font-size:15px; } /* 下の説明文と同じ大きさ。※の注記は小さいまま */
 @media (max-width:359px) { .flavors__price { font-size:11.5px; } }

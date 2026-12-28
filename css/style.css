@@ -60,7 +60,7 @@ a { color:inherit; }
 /* パソコン幅では細め（スマホは太め） */
 @media (min-width:768px) { .hero__catch { font-weight:400; } }
 .hero__logo img { filter:drop-shadow(0 1px 8px rgba(0,0,0,.35)); }
-.hero__status { position:absolute; z-index:1; left:50%; top:calc(50% + var(--logo-w) * 271.5 / 763 + var(--gap) + var(--drop)); transform:translateX(-50%); width:max-content; max-width:92vw; padding:8px 24px; border-radius:28px; background:rgba(255,255,255,.72); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); color:var(--ink); font-size:clamp(15px, 4vw, 19px); font-weight:500; line-height:1.6; text-align:center; white-space:pre-line; }
+.hero__status { position:absolute; z-index:1; left:50%; top:calc(50% + var(--logo-w) * 271.5 / 763 + var(--gap) + var(--drop)); transform:translateX(-50%); width:max-content; max-width:92vw; padding:8px 24px; border-radius:28px; background:#fff; color:var(--ink); font-size:clamp(15px, 4vw, 19px); font-weight:500; line-height:1.6; text-align:center; white-space:pre-line; }
 .hero__status .num { font-size:1.18em; line-height:1; }
 @media (min-width:768px) { .hero__status { font-size:15px; } } /* パソコンでは本文と同じ大きさ */
 

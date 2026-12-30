@@ -218,10 +218,16 @@ section.info { padding-top:0; }
 .cal__day { width:34px; height:34px; margin:0 auto; border:1.5px solid transparent; border-radius:50%; line-height:31px; }
 .cal__day.is-closed { opacity:.38; }
 .cal__day { position:relative; }
-.cal__day.is-past:not(.is-closed) { opacity:.5; }
-.cal__day.is-past::after { content:""; position:absolute; left:1px; right:1px; top:50%; margin-top:-.75px; border-top:1.5px solid var(--ink); transform:rotate(-45deg); }
 .cal__day.is-17, .cal__key .is-17 { border:1.5px solid var(--deep); }
 .cal__day.is-18, .cal__key .is-18 { border:1.5px solid var(--deep); background:var(--deep); color:var(--on-deep); }
+/* 過ぎた日は、数字がペンギンの足跡に変わる（丸は残すので営業日は分かる） */
+.cal__day.is-past { color:transparent; }
+.cal__day.is-past:not(.is-closed) { opacity:.7; }
+.cal__day.is-closed.is-past { opacity:1; }
+.cal__day.is-past::after { content:""; position:absolute; left:50%; top:50%; width:22px; height:25px; margin:-12.5px 0 0 -11px; rotate:13deg; background:radial-gradient(circle at 28% 30%, var(--foot-light), transparent 62%), radial-gradient(circle at 72% 78%, var(--foot-dark), transparent 55%), var(--deep); -webkit-mask:url(../img/foot-1.png) center/100% 100% no-repeat; mask:url(../img/foot-1.png) center/100% 100% no-repeat; }
+.cal__day.is-past:nth-child(even)::after { rotate:41deg; margin-top:-10px; }
+.cal__day.is-closed.is-past::after { opacity:.35; }
+.cal__day.is-18.is-past::after { background:var(--base); }
 .cal__key { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 14px; margin:10px 0 0; padding:0; list-style:none; font-size:11px; }
 .cal__key i { display:inline-block; width:12px; height:12px; margin-right:5px; border-radius:50%; vertical-align:-1px; }
 .info small { display:block; font-size:12px; opacity:.85; line-height:1.8; }
@@ -305,8 +311,8 @@ details p a { color:var(--faq-q); text-decoration:underline; text-underline-offs
 /* Access：ペンギンの足跡がとことこ */
 .steps { position:relative; height:52px; max-width:860px; margin:28px auto -14px; color:var(--deep); }
 /* 水彩のむら：濃淡は img/foot-*.png の型、色は季節の配色に合わせる */
-.steps { --foot-light:#e2b45c; --foot-dark:#7d6433; }
-[data-theme="c"] .steps { --foot-light:#9cc0d4; --foot-dark:#546d82; }
+.steps, .cal { --foot-light:#e2b45c; --foot-dark:#7d6433; }
+[data-theme="c"] .steps, [data-theme="c"] .cal { --foot-light:#9cc0d4; --foot-dark:#546d82; }
 .steps i { position:absolute; width:20px; height:22px; margin-left:-10px; opacity:0; scale:.5; transition:opacity .25s, scale .25s; background:radial-gradient(circle at 28% 30%, var(--foot-light), transparent 62%), radial-gradient(circle at 72% 78%, var(--foot-dark), transparent 55%), var(--deep); -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
 .steps i.is-on { opacity:.9; scale:1; }
 .steps i:nth-child(6n+1) { -webkit-mask-image:url(../img/foot-1.png); mask-image:url(../img/foot-1.png); }

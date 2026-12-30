@@ -211,7 +211,7 @@ function showMonth(step) {
     const d = new Date(y, m, day);
     const open = isOpenDay(d);
     const end = closingHour(d);
-    const past = key(d) < today ? " is-past" : ""; // 過ぎた日は斜線
+    const past = key(d) < today ? " is-past" : ""; // 過ぎた日は足跡
     cells.push(calCell(day, `cal__day ${open ? `is-${end}` : "is-closed"}${past}`, `${m + 1}月${day}日 ${open ? `12:00〜${end}:00` : "お休み"}`));
   }
   calGrid.replaceChildren(...cells);

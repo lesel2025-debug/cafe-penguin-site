@@ -221,6 +221,8 @@ function showMonth(step) {
 calButtons.forEach((b) => b.addEventListener("click", () => showMonth(Number(b.dataset.step))));
 showMonth(0);
 cal.hidden = false;
+// 年末年始のお知らせは、営業再開の翌日から隠す（本文は1/8を過ぎたら削除する）
+if (key(japanNow()) > "2027-01-08") document.getElementById("ny")?.setAttribute("hidden", "");
 
 // 道順の上に、ペンギンの足跡が増える。スマホは写真の横スクロールに、PCは画面の縦スクロールに合わせる
 const steps = document.querySelector(".steps");

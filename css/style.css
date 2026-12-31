@@ -207,6 +207,11 @@ section.info { padding-top:0; }
 /* 営業カレンダー（中身は js/main.js。丸の塗り＝18時まで、輪＝17時まで） */
 .cal { position:relative; max-width:360px; margin:52px auto 24px; padding:12px 10px 14px; background:var(--base); color:var(--ink); border:1px solid var(--line); border-radius:18px; text-align:center; }
 .cal[hidden] { display:none; }
+/* 臨時のお知らせ（カレンダーの上） */
+.notice { position:relative; max-width:360px; margin:44px auto -28px; padding:16px 14px; box-sizing:border-box; background:var(--base); color:var(--ink); border:1px solid var(--line); border-radius:18px; text-align:center; }
+.notice[hidden] { display:none; }
+.notice h3 { margin:0 0 6px; font-size:16px; }
+.notice p { margin:0; font-size:13px; line-height:1.9; }
 .cal__head { display:flex; align-items:center; justify-content:space-between; }
 .cal__month { margin:0; font:400 28px/1.4 "Marcellus SC", serif; }
 .cal__nav { width:44px; height:44px; padding:0; border:0; background:none; color:inherit; font-size:26px; cursor:pointer; }
